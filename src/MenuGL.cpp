@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: original title geometry without display lists.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -37,6 +38,11 @@
 #include "Image.h"
 
 #include "textGeometry.h"
+#ifdef CHROMIUM_DREAMCAST
+#include "Telemetry.h"
+#include "Vmu.h"
+#include <arch/timer.h>
+#endif
 
 static const int NumMssg = 7;
 static char mssgHelpText[NumMssg][128] = {
@@ -106,12 +112,17 @@ void MenuGL::loadTextures()
 	csrTex    = Image::load(dataLoc("png/heroAmmoFlash00.png"));
 	updwnTex  = Image::load(dataLoc("png/menu_updown.png"));
 	//-- Environment map
+#ifndef CHROMIUM_DREAMCAST
 	glTexGeni(GL_S, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
 	glTexGeni(GL_T, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+#endif
 	envTex = Image::load(dataLoc("png/reflect.png"), IMG_BUILDMIPMAPS, IMG_SOLID, GL_CLAMP, GL_LINEAR_MIPMAP_NEAREST, GL_LINEAR);
 
+
+#ifndef CHROMIUM_DREAMCAST
 	listChrom = glGenLists(1);
 	listBSU = glGenLists(1);
+#endif
 	createLists( (thickText = true) );
 }
 
@@ -129,8 +140,10 @@ void MenuGL::deleteTextures()
 	csrTex	= 0;
 	updwnTex = 0;
 
+#ifndef CHROMIUM_DREAMCAST
 	glDeleteLists(listChrom, 1);
 	glDeleteLists(listBSU, 1);
+#endif
 }
 
 //----------------------------------------------------------
@@ -146,6 +159,9 @@ void MenuGL::createLists(bool thick)
 
 	if( config->debug() ) fprintf(stderr, _("MenuGL::createLists\n"));
 
+#ifdef CHROMIUM_DREAMCAST
+    thickText = thick; // geometry is submitted directly with original full/thin selection
+#else
 	glNewList(listChrom, GL_COMPILE);
 	textGeometryChromium(thick);
 	glEndList();
@@ -153,6 +169,7 @@ void MenuGL::createLists(bool thick)
 	glNewList(listBSU, GL_COMPILE);
 	textGeometryBSU(thick);
 	glEndList();
+#endif
 }
 
 static const char *skillString(int i)
@@ -187,6 +204,9 @@ void MenuGL::startMenu()
 //----------------------------------------------------------
 void MenuGL::drawGL()
 {
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t renderStart = timer_us_gettime64();
+	#endif
 	Config	*config = Config::instance();
 	Global	*game = Global::getInstance();
 	HiScore	*hiScore = HiScore::getInstance();
@@ -267,7 +287,9 @@ void MenuGL::drawGL()
 		drawIndicator();
 
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+#ifndef CHROMIUM_DC_DIAG_SKIP_MENU_ELECTRIC
 		drawElectric();
+#endif
 		glPopMatrix();
 		glColor4f(1.0, 1.0, 1.0, 0.9);
 		float sc = 0.035;
@@ -363,6 +385,19 @@ void MenuGL::drawGL()
 			glPopMatrix();
 		}
 
+#ifdef CHROMIUM_DREAMCAST
+        glPushMatrix();
+        glTranslatef(-12.5f,-10.3f,10.0f);
+        glScalef(0.025f,0.025f,1.0f);
+        glColor4f(0.7f,0.85f,0.7f,1.0f);
+        char vmuLine[128];
+        if(hiScore->lastSkill())
+            std::snprintf(vmuLine,sizeof(vmuLine),"%s | Last: %.0f",dc::vmuStatus(),double(hiScore->lastScore()));
+        else std::snprintf(vmuLine,sizeof(vmuLine),"%s",dc::vmuStatus());
+        game->text->Render(vmuLine,std::strlen(vmuLine));
+        glPopMatrix();
+#endif
+
 		//-------- draw help message
 		if(mssgAlpha > 0.0)
 		{
@@ -391,7 +426,24 @@ void MenuGL::drawGL()
 	glTranslatef(0.0, 4.75, 25.0);
 	glColor4f(1.0, 1.0, 1.0, 1.0);
 	glDepthMask(GL_FALSE);	//XXX Hack to make Voodoo3 XF4 work
+	static bool titleTextureStateLogged = false;
+	if(!titleTextureStateLogged) {
+		GLint binding = 0;
+		GLboolean enabled = GL_FALSE;
+		glGetBooleanv(GL_TEXTURE_2D, &enabled);
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+		std::printf("[render-state:title-before] texture2d=%d binding=%d\n",
+			int(enabled), int(binding));
+		titleTextureStateLogged = true;
+	}
+	// Text rendering earlier in the menu may leave texture state disabled on
+	// GLdc; the title backdrop and reflection mesh both require texturing.
+	glEnable(GL_TEXTURE_2D);
+	// Diagnostic build switch: suppress only the additive title backdrop so a
+	// capture can distinguish it from the reflect-map text mesh.
+#ifndef CHROMIUM_DC_DIAG_SKIP_TITLE_BACK
 	drawTitleBack();
+#endif
 	glDepthMask(GL_TRUE);	//XXX Hack to make Voodoo3 XF4 work
 	drawTitle();
 	glPopMatrix();
@@ -442,6 +494,11 @@ void MenuGL::drawGL()
 			mssgAlpha = interval/150.0;
 		}
 	}
+	#ifdef CHROMIUM_DREAMCAST
+	// The original menu advances its animation counters inside drawGL; account
+	// the complete mixed UI pass as presentation work rather than game updates.
+	dc::timingRecordRender(timer_us_gettime64()-renderStart);
+	#endif
 }
 
 //----------------------------------------------------------
@@ -705,23 +762,35 @@ void MenuGL::drawTitle()
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	glColor4f(1.0, 1.0, 1.0, 1.0);
 	glPushMatrix();
+#ifndef CHROMIUM_DREAMCAST
 		glEnable(GL_TEXTURE_GEN_S);
 		glEnable(GL_TEXTURE_GEN_T);
+#endif
 		glBindTexture(GL_TEXTURE_2D, envTex);
 		glPushMatrix();
 			glTranslatef(0.0,  1.0, 0.0);
 			glRotatef( tilt, 1.0, 0.0, 0.0);
 			glRotatef(   ta0, 0.0, 1.0, 0.0);
+#ifdef CHROMIUM_DREAMCAST
+            textGeometryChromium(thickText);
+#else
 			glCallList(listChrom);
+#endif
 		glPopMatrix();
 		glPushMatrix();
 			glTranslatef(0.0, -1.0, 0.0);
 			glRotatef( tilt, 1.0, 0.0, 0.0);
 			glRotatef(   ta1, 0.0, 1.0, 0.0);
+#ifdef CHROMIUM_DREAMCAST
+            textGeometryBSU(thickText);
+#else
 			glCallList(listBSU);
+#endif
 		glPopMatrix();
+#ifndef CHROMIUM_DREAMCAST
 		glDisable(GL_TEXTURE_GEN_S);
 		glDisable(GL_TEXTURE_GEN_T);
+#endif
 	glPopMatrix();
 	glDisable(GL_DEPTH_TEST);
 }

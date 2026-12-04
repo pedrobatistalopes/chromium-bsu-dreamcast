@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: native fixed-cadence loop declaration.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -23,6 +24,9 @@ public:
 	~MainSDL();
 
 	bool run();
+#ifdef CHROMIUM_DREAMCAST
+    bool runNative();
+#endif
 	bool checkErrors();
 
 	bool setVideoMode();

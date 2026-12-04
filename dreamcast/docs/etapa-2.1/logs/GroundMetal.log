@@ -1,0 +1,13 @@
+make[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu'
+/opt/toolchains/dc/sh-elf/bin/sh-elf-g++  -O2 -fomit-frame-pointer -fno-builtin -m4-single -ml -mfsrra -mfsca -ffunction-sections -fdata-sections -matomic-model=soft-imask -ftls-model=local-exec -D__DREAMCAST__  -isystem /home/pedro/Dreamcast/sdk/kos/include -isystem /home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include -isystem /home/pedro/Dreamcast/sdk/kos/addons/include/ -isystem /home/pedro/Dreamcast/sdk/kos/../kos-ports/include -D_arch_dreamcast -D_arch_sub_pristine -Wall -g   -std=gnu++11 -fexceptions -frtti -DHAVE_CONFIG_H -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/src -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -I/home/pedro/Dreamcast/sdk/kos/addons/include/SDL2 -MMD -MP -c /home/pedro/Dreamcast/projetos/chromium-bsu/src/GroundMetal.cpp -o /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/GroundMetal.o
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/GroundMetal.cpp: In member function ‘virtual void GroundMetal::loadTextures()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/GroundMetal.cpp:86:49: error: ‘GL_TEXTURE_BORDER_COLOR’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV_COLOR’?
+   86 |                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, tbc);
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 GL_TEXTURE_ENV_COLOR
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/GroundMetal.cpp:86:17: error: ‘glTexParameterfv’ was not declared in this scope; did you mean ‘glTexParameterf’?
+   86 |                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, tbc);
+      |                 ^~~~~~~~~~~~~~~~
+      |                 glTexParameterf
+make[1]: *** [/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/Makefile:26: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/GroundMetal.o] Error 1
+make[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu'

@@ -158,6 +158,31 @@ bool ScreenItemAdd::loadScreenItems(const char*)
 	return true;
 }
 
+#ifdef CHROMIUM_DREAMCAST
+void ScreenItemAdd::logProgress() const
+{
+    int enemies=0,nextEnemy=-1,boss=-1;
+    for(ItemThing* item=root->next;item;item=item->next) {
+        if(item->item->itemType()!=ScreenItem::ItemEnemy)continue;
+        ++enemies;
+        if(nextEnemy<0)nextEnemy=item->releaseTime;
+        const auto* enemy=static_cast<const EnemyAircraft*>(item->item);
+        if(boss<0 && (enemy->type==EnemyBoss00 || enemy->type==EnemyBoss01))
+            boss=item->releaseTime;
+    }
+    int active=0;
+    game->enemyFleet->toFirst();
+    while(EnemyAircraft* enemy=game->enemyFleet->getShip()) {
+        ++active;
+        if(enemy->type==EnemyBoss00 || enemy->type==EnemyBoss01)
+            std::printf("[progress:boss] type=%d pos=%.2f,%.2f damage=%.1f age=%d\n",
+                int(enemy->type),enemy->pos[0],enemy->pos[1],enemy->damage,enemy->age);
+    }
+    std::printf("[progress] level=%d frame=%d active=%d queued=%d next=%d boss=%d\n",
+        game->gameLevel,game->gameFrame,active,enemies,nextEnemy,boss);
+}
+#endif
+
 //----------------------------------------------------------
 void ScreenItemAdd::addItem(int relTime, ScreenItem *newScreenItem)
 {

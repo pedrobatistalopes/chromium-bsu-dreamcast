@@ -26,6 +26,9 @@ public:
 	void killScreenItem(ScreenItem *);
 
 	bool loadScreenItems(const char*);
+#ifdef CHROMIUM_DREAMCAST
+    void logProgress() const;
+#endif
 	void clear();
 
 	EnemyAircraft *dynamicEnemyAdd(EnemyType et, float *pos, int relTime);

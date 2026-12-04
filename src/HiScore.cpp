@@ -13,6 +13,9 @@
 #include "gettext.h"
 
 #include "HiScore.h"
+#ifdef CHROMIUM_DREAMCAST
+#include "Vmu.h"
+#endif
 #include "extern.h"
 
 #include "Config.h"
@@ -31,7 +34,9 @@
 
 HiScore	*HiScore::instance = 0;
 
+#ifndef CHROMIUM_DREAMCAST
 static const char* header = "# Chromium B.S.U. high scores file: skill rank score date time(UTC) name (do not remove this comment line)\n";
+#endif
 
 /**
  * initialize variables, then read high score file
@@ -199,6 +204,20 @@ const char *HiScore::getOldFileName()
 //----------------------------------------------------------
 bool HiScore::saveFile()
 {
+#ifdef CHROMIUM_DREAMCAST
+    static_assert(HI_SCORE_HIST == dc::ScoreRanks, "VMU ranking layout changed");
+    dc::ScoreTable table = {};
+    table.lastScore=lastRunScore; table.lastSkill=lastRunSkill;
+    for(unsigned skill=1;skill<=dc::ScoreSkills;++skill)
+        for(unsigned rank=0;rank<dc::ScoreRanks;++rank) {
+            auto& entry=table.entries[skill-1][rank];
+            entry.score=static_cast<float>(hiScore[skill][rank]);
+            entry.date=static_cast<uint32_t>(hiScoreDate[skill][rank]);
+            entry.player=std::strcmp(hiScoreName[skill][rank],_("nobody"))!=0;
+        }
+    return dc::vmuSaveScores(table);
+#else
+
 	bool retVal = true;
 	FILE	*file;
 
@@ -242,6 +261,7 @@ bool HiScore::saveFile()
 		retVal = false;
 	}
 	return retVal;
+#endif
 }
 
 
@@ -252,6 +272,20 @@ bool HiScore::saveFile()
 //----------------------------------------------------------
 bool HiScore::readFile()
 {
+#ifdef CHROMIUM_DREAMCAST
+    dc::ScoreTable table = {};
+    if(!dc::vmuLoadScores(table)) return false;
+    lastRunScore=table.lastScore; lastRunSkill=table.lastSkill;
+    for(unsigned skill=1;skill<=dc::ScoreSkills;++skill)
+        for(unsigned rank=0;rank<dc::ScoreRanks;++rank) {
+            const auto& entry=table.entries[skill-1][rank];
+            hiScore[skill][rank]=entry.score;
+            hiScoreDate[skill][rank]=entry.date;
+            std::strcpy(hiScoreName[skill][rank],entry.player ? "player" : _("nobody"));
+        }
+    return true;
+#else
+
 	bool retVal = true;
 	FILE	*file;
 
@@ -360,6 +394,7 @@ bool HiScore::readFile()
 	}
 
 	return retVal;
+#endif
 }
 
 
@@ -395,7 +430,12 @@ int HiScore::set(int skill, float score)
 	int retVal = 0;
 	if(skill > 0 && skill < 10)
 	{
+#ifndef CHROMIUM_DREAMCAST
 		readFile();
+#else
+        // One console user: retain unsaved scores in RAM after a VMU failure.
+        lastRunScore=score; lastRunSkill=skill;
+#endif
 		int i;
 		int rank = -1;
 		for(i = HI_SCORE_HIST-1; i >= 0; i--)
@@ -406,11 +446,17 @@ int HiScore::set(int skill, float score)
 		if(rank > -1)
 		{
 			insertScore(skill, rank, score);
+#ifndef CHROMIUM_DREAMCAST
 			saveFile();
+#endif
 			retVal = rank+1;
 		}
 	}
 
+#ifdef CHROMIUM_DREAMCAST
+    // Also remember runs below the ranking threshold, in the same two blocks.
+    if(skill > 0 && skill < 10) saveFile();
+#endif
 	return retVal;
 }
 

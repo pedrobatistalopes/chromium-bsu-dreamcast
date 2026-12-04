@@ -1,0 +1,7 @@
+{
+  "KOS_BASE": "/home/pedro/Dreamcast/sdk/kos",
+  "KOS_CCPLUS": "/opt/toolchains/dc/sh-elf/bin/sh-elf-g++",
+  "KOS_CFLAGS": " -O2 -fomit-frame-pointer -fno-builtin -m4-single -ml -mfsrra -mfsca -ffunction-sections -fdata-sections -matomic-model=soft-imask -ftls-model=local-exec -D__DREAMCAST__  -isystem /home/pedro/Dreamcast/sdk/kos/include -isystem /home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include -isystem /home/pedro/Dreamcast/sdk/kos/addons/include/ -isystem /home/pedro/Dreamcast/sdk/kos/../kos-ports/include -D_arch_dreamcast -D_arch_sub_pristine -Wall -g",
+  "KOS_CPPFLAGS": " ",
+  "KOS_SH4_PRECISION": "-m4-single"
+}

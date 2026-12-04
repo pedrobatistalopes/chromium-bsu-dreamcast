@@ -1,0 +1,13 @@
+diff --git a/cmake/sdlplatform.cmake b/cmake/sdlplatform.cmake
+index 5c43cfc..ddc79dd 100644
+--- a/cmake/sdlplatform.cmake
++++ b/cmake/sdlplatform.cmake
+@@ -52,7 +52,7 @@ macro(SDL_DetectCMakePlatform)
+     set(SDL_CMAKE_PLATFORM N3DS)
+   elseif(OS2)
+     set(SDL_CMAKE_PLATFORM OS2)
+-  elseif(CMAKE_SYSTEM_NAME MATCHES "Dreamcast")
++  elseif(CMAKE_SYSTEM_NAME MATCHES "[Dd]reamcast")
+     set(SDL_CMAKE_PLATFORM DREAMCAST)
+   endif()
+   if(SDL_CMAKE_PLATFORM)

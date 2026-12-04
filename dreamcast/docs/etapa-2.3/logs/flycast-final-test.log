@@ -1,0 +1,14 @@
+{
+    "exited":  false,
+    "pid":  17924,
+    "exe":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "title":  "Flycast - chromium-bsu",
+    "gdi":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\gdi\\chromium-bsu.gdi"
+}
+{
+    "title":  "Flycast - chromium-bsu",
+    "pid":  17924,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.3\\flycast-first-window.png",
+    "capture_method":  "CopyFromScreen foreground window"
+}

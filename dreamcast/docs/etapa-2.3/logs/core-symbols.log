@@ -1,0 +1,14 @@
+8c02832c T chromiumOriginalMain(int, char**)
+8c010408 T AudioOpenAL::update()
+8c025390 T ScreenItemAdd::loadLevel4()
+8c02b068 T dc::pollMaple(MainSDL&)
+8c0185b4 T Global::createGame()
+8c01e230 T MainGL::drawGameGL()
+8c01f14c T MainSDL::runNative()
+8c028080 T TextFTGL::Render(char const*, int)
+8c1af858 b dc::pollMaple(MainSDL&)::previousDirection
+8c1af84c b dc::pollMaple(MainSDL&)::x
+8c1af848 b dc::pollMaple(MainSDL&)::y
+8c1af854 b dc::pollMaple(MainSDL&)::repeat
+8c1af85c b dc::pollMaple(MainSDL&)::previous
+8c1af850 b dc::pollMaple(MainSDL&)::connected

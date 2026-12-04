@@ -1,0 +1,2 @@
+PASS: 65 PNG x 5 alpha modes = 325 cases; independent RGBA reference, padding, square mip storage, invalid input, 128 sphere-map cases with inverse-transpose reference.
+CPU checks only. GLdc upload, framebuffer transparency and Flycast have NOT been executed.

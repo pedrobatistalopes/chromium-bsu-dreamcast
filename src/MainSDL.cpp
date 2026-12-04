@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast video adaptation 2026-11-11: native KOS/GLdc, SDL input/time retained.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -36,12 +37,24 @@
 
 #include "Config.h"
 #include "Global.h"
+#include "ScreenItemAdd.h"
 
 #include "extern.h"
 #include "Global.h"
+#include "ScreenItemAdd.h"
 #include "HeroAircraft.h"
 #include "Audio.h"
 #include "MainGL.h"
+#ifdef CHROMIUM_DREAMCAST
+#include "Video.h"
+#include "Input.h"
+#include "FixedClock.h"
+#include "Telemetry.h"
+#include "TextureLoader.h"
+#include "BootMarker.h"
+#include <arch/timer.h>
+#include <kos/thread.h>
+#endif
 
 
 //====================================================================
@@ -50,6 +63,10 @@ MainSDL::MainSDL(int argc, char **argv)
 {
 	Global	*game = Global::getInstance();
 	Config	*config = Config::instance();
+#ifdef CHROMIUM_DREAMCAST
+    window = nullptr;
+    context = nullptr; // SDL window/context are deliberately unused
+#endif
 	mouseToggle = game->mouseActive;
 	fire = 0;
 	xjoy = yjoy = xjNow = yjNow = 0;
@@ -58,7 +75,11 @@ MainSDL::MainSDL(int argc, char **argv)
 
 	Uint32 initOpts;
 
-	initOpts = SDL_INIT_VIDEO;
+	#ifdef CHROMIUM_DREAMCAST
+    initOpts = SDL_INIT_TIMER | SDL_INIT_EVENTS; // KOS/GLdc owns video/PVR
+#else
+    initOpts = SDL_INIT_VIDEO;
+#endif
 
 #ifdef WITH_JOYSTICK
 	initOpts = initOpts|SDL_INIT_JOYSTICK;
@@ -76,6 +97,9 @@ MainSDL::MainSDL(int argc, char **argv)
 		fprintf(stderr,_("Couldn't initialize SDL: %s\n"), SDL_GetError());
 		exit( 1 );
 	}
+	#ifdef CHROMIUM_DREAMCAST
+	dc::bootMarker(5, "SDL timer and events initialized", false);
+	#endif
 	if( config->debug() ) fprintf(stderr, _("SDL initialized.\n"));
 
 #ifdef WITH_JOYSTICK
@@ -103,6 +127,9 @@ MainSDL::MainSDL(int argc, char **argv)
 		SDL_Quit();
 		exit(1);
 	}
+	#ifdef CHROMIUM_DREAMCAST
+	dc::bootMarker(8, "MainGL GL initialization completed", true);
+	#endif
 
 	if( config->debug() )
 	{
@@ -142,7 +169,15 @@ MainSDL::MainSDL(int argc, char **argv)
 #endif
 
 	//-- Create game
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t resourceStart = timer_us_gettime64();
+	#endif
 	game->createGame();
+#ifdef CHROMIUM_DREAMCAST
+	std::printf("[timing:startup] createGame_us=%llu\n", (unsigned long long)(timer_us_gettime64()-resourceStart));
+	dc::bootMarker(9, "original game entities and resources constructed", true);
+    dc::logMemory("resources-loaded",true);
+#endif
 }
 
 MainSDL::~MainSDL()
@@ -152,6 +187,9 @@ MainSDL::~MainSDL()
 //----------------------------------------------------------
 bool MainSDL::run()
 {
+#ifdef CHROMIUM_DREAMCAST
+    return runNative();
+#else
 	Global	*game = Global::getInstance();
 	Config	*config = Config::instance();
 	float targetAdj		= 1.0;
@@ -170,7 +208,9 @@ bool MainSDL::run()
 		//-- Draw our scene...
 		game->mainGL->drawGL();
 
-#if SDL_VERSION_ATLEAST(2,0,0)
+#if defined(CHROMIUM_DREAMCAST)
+        dc::videoSwap();
+#elif SDL_VERSION_ATLEAST(2,0,0)
 		SDL_GL_SwapWindow(window);
 #else
 		SDL_GL_SwapBuffers( );
@@ -277,12 +317,123 @@ bool MainSDL::run()
 			adjCount);
 	}
 
-	//-- Destroy our GL context, etc.
+	#ifdef CHROMIUM_DREAMCAST
+    dc::videoShutdown();
+#endif
+    //-- Destroy our GL context, etc.
 	if( config->debug() ) fprintf(stderr, _("exit.\n"));
 	SDL_Quit();
 
 	return false;
+#endif // desktop timing
 }
+
+
+#ifdef CHROMIUM_DREAMCAST
+bool MainSDL::runNative()
+{
+	dc::bootMarker(10, "native main loop entered", true);
+    dc::timingCalibrateTimerReadCost();
+    dc::timingResetWindow();
+    Global* game=Global::getInstance();
+    dc::FixedClock clock(timer_us_gettime64());
+    uint64_t measured=clock.deadline;
+    uint64_t fpsMeasured=measured;
+    unsigned frames=0;
+    uint64_t droppedWindow=0;
+    uint64_t telemetryOutputUs=0;
+    int lastMemoryMode=-1;
+    game->speedAdj=1.0f; // original 50 FPS baseline; never scale physics by presentation FPS
+    std::puts("[loop] fixed 20000 us logic steps; max debt 100000 us; dropped overdue deadlines are reported");
+    while(!game->game_quit) {
+        uint64_t now=timer_us_gettime64();
+        if(!clock.due(now)) {
+            uint64_t remaining=clock.deadline-now;
+            uint64_t waitStart=timer_us_gettime64();
+            if(remaining>=1000) thd_sleep(remaining/1000);else thd_pass();
+            dc::timingRecordWait(timer_us_gettime64()-waitStart);
+            continue;
+        }
+        uint64_t dropped=clock.limitDebt(now);
+        if(dropped) { droppedWindow+=dropped; dc::timingRecordDropped(dropped); }
+        clock.consumed();
+        uint64_t frameStart=timer_us_gettime64();
+        dc::timingRecordLogicalStep();
+        game->mainGL->drawGL(); // real renderer also advances original simulation exactly once
+        uint64_t swapStart=timer_us_gettime64();
+        dc::videoSwap();
+        dc::timingRecordSwap(timer_us_gettime64()-swapStart);
+        dc::timingRecordPresentation();
+        uint64_t inputStart=timer_us_gettime64();
+        SDL_Event event;
+        while(SDL_PollEvent(&event)) if(process(&event)) game->game_quit=true;
+        dc::pollMaple(*this);
+        keyMove();
+        dc::timingRecordInput(timer_us_gettime64()-inputStart);
+        ++game->frame;++frames;
+        // Keep the original menu's full/thin geometry adaptation responsive.
+        // Serial profiling has its own, much longer reporting interval.
+        if(frames%50==0) {
+            const uint64_t fpsNow=timer_us_gettime64();
+            game->fps=50000000.0f/float(fpsNow-fpsMeasured);
+            fpsMeasured=fpsNow;
+        }
+        if(frames%500==0 && game->gameMode==Global::Game && !game->game_pause)
+            game->itemAdd->logProgress();
+        dc::timingRecordFrame(timer_us_gettime64()-frameStart);
+        // Serial output is synchronous on KOS. Keep diagnostics sparse so they
+        // don't create visible frame hitches during normal play.
+        uint64_t telemetryStart=0;
+        if(frames%3000==0) {
+            uint64_t end=timer_us_gettime64();
+            uint64_t elapsed=end-measured;
+            dc::TimingWindow timing=dc::timingTakeWindow();
+            float presentationFps=elapsed ? 1000000.0f*timing.presentations/float(elapsed) : 0.0f;
+            float simulationHz=elapsed ? 1000000.0f*timing.logicalSteps/float(elapsed) : 0.0f;
+            float avgUpdate=timing.updateCount ? float(timing.updateUs)/timing.updateCount : 0.0f;
+            float avgRender=timing.renderCount ? float(timing.renderUs)/timing.renderCount : 0.0f;
+            float avgSwap=timing.swapCount ? float(timing.swapUs)/timing.swapCount : 0.0f;
+            float avgInput=timing.inputCount ? float(timing.inputUs)/timing.inputCount : 0.0f;
+            float avgFrameWork=timing.frameCount ? float(timing.frameUs)/timing.frameCount : 0.0f;
+            float avgFramePeriod=timing.presentations ? float(elapsed)/timing.presentations : 0.0f;
+            float avgWait=timing.waitCount ? float(timing.waitUs)/timing.waitCount : 0.0f;
+            int64_t debt=end>=clock.deadline ? int64_t(end-clock.deadline) : -int64_t(clock.deadline-end);
+            measured=end;
+            telemetryStart=timer_us_gettime64();
+            std::printf("[timing] presented_fps=%.2f simulation_hz=%.2f logic_steps=%u dropped_ticks=%llu step_ms=20 frame_period_avg=%.0f us frame_work_avg/max=%.0f/%llu us update_avg/max=%.0f/%llu us render_cpu_avg/max=%.0f/%llu us swap_submit_sync_avg/max=%.0f/%llu us input_avg/max=%.0f/%llu us idle_wait_avg=%.0f us debt=%lld us serial_output_prev=%llu us\n",
+                presentationFps,simulationHz,timing.logicalSteps,(unsigned long long)droppedWindow,
+                avgFramePeriod,avgFrameWork,(unsigned long long)timing.frameMaxUs,avgUpdate,(unsigned long long)timing.updateMaxUs,
+                avgRender,(unsigned long long)timing.renderMaxUs,avgSwap,(unsigned long long)timing.swapMaxUs,
+                avgInput,(unsigned long long)timing.inputMaxUs,avgWait,(long long)debt,
+                (unsigned long long)telemetryOutputUs);
+            static const char* groupName[9]={"none","scene","enemies","hero","hud_text","hud","powerups","projectiles","effects"};
+            std::printf("[render-profile] frames=%u gl_begin_avg=%.1f state_calls_avg=%.1f teximage_uploads=%lu",
+                timing.presentations,timing.presentations?float(timing.drawCalls)/timing.presentations:0.0f,
+                timing.presentations?float(timing.stateCalls)/timing.presentations:0.0f,(unsigned long)timing.textureUploads);
+            for(unsigned g=1;g<9;++g) if(timing.subsystemCount[g]) {
+                float avg=float(timing.subsystemsUs[g])/timing.subsystemCount[g];
+                std::printf(" %s_us=%.0f/%llu %s_draws=%.1f",
+                    groupName[g],avg,
+                    (unsigned long long)timing.subsystemMaxUs[g],groupName[g],
+                    timing.presentations?float(timing.groupDrawCalls[g])/timing.presentations:0.0f);
+            }
+            std::puts("");
+            droppedWindow=0;
+            checkErrors();
+        }
+        if(frames%3000==0) {
+            telemetryOutputUs=timer_us_gettime64()-telemetryStart;
+        }
+        if(int(game->gameMode)!=lastMemoryMode) {
+            const char* mode=game->gameMode==Global::Menu?"menu":game->gameMode==Global::Game?"gameplay":
+                game->gameMode==Global::HeroDead?"hero-dead":"level-over";
+            dc::logMemory(mode,true);
+            lastMemoryMode=int(game->gameMode);
+        }
+    }
+    game->deleteGame();dc::videoShutdown();SDL_Quit();return false;
+}
+#endif
 
 //----------------------------------------------------------
 bool MainSDL::checkErrors()
@@ -314,6 +465,14 @@ bool MainSDL::checkErrors()
 //----------------------------------------------------------
 bool MainSDL::setVideoMode()
 {
+#ifdef CHROMIUM_DREAMCAST
+    Config* config = Config::instance();
+    config->setScreenSize(1); // 640x480 hardware mode; leave timing untouched
+    if(!dc::videoInit()) return false;
+    Global* game = Global::getInstance();
+    if(game->mainGL) game->mainGL->initGL();
+    return true;
+#else
 	Global	*game = Global::getInstance();
 	Config	*config = Config::instance();
 	int w;
@@ -402,6 +561,7 @@ bool MainSDL::setVideoMode()
 		game->mainGL->initGL();
 
 	return true;
+#endif // native KOS video / desktop SDL video
 }
 
 #endif // USE_SDL

@@ -1,0 +1,53 @@
+make[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu'
+/opt/toolchains/dc/sh-elf/bin/sh-elf-g++  -O2 -fomit-frame-pointer -fno-builtin -m4-single -ml -mfsrra -mfsca -ffunction-sections -fdata-sections -matomic-model=soft-imask -ftls-model=local-exec -D__DREAMCAST__  -isystem /home/pedro/Dreamcast/sdk/kos/include -isystem /home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include -isystem /home/pedro/Dreamcast/sdk/kos/addons/include/ -isystem /home/pedro/Dreamcast/sdk/kos/../kos-ports/include -D_arch_dreamcast -D_arch_sub_pristine -Wall -g   -std=gnu++11 -fexceptions -frtti -DHAVE_CONFIG_H -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/src -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -I/home/pedro/Dreamcast/sdk/kos/addons/include/SDL2 -MMD -MP -c /home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp -o /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/MenuGL.o
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp: In member function ‘void MenuGL::loadTextures()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:109:19: error: ‘GL_S’ was not declared in this scope
+  109 |         glTexGeni(GL_S, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+      |                   ^~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:109:25: error: ‘GL_TEXTURE_GEN_MODE’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV_MODE’?
+  109 |         glTexGeni(GL_S, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+      |                         ^~~~~~~~~~~~~~~~~~~
+      |                         GL_TEXTURE_ENV_MODE
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:109:46: error: ‘GL_SPHERE_MAP’ was not declared in this scope
+  109 |         glTexGeni(GL_S, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+      |                                              ^~~~~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:109:9: error: ‘glTexGeni’ was not declared in this scope; did you mean ‘glTexEnvi’?
+  109 |         glTexGeni(GL_S, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+      |         ^~~~~~~~~
+      |         glTexEnvi
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:110:19: error: ‘GL_T’ was not declared in this scope; did you mean ‘GL_INT’?
+  110 |         glTexGeni(GL_T, GL_TEXTURE_GEN_MODE, GL_SPHERE_MAP);
+      |                   ^~~~
+      |                   GL_INT
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:113:21: error: ‘glGenLists’ was not declared in this scope
+  113 |         listChrom = glGenLists(1);
+      |                     ^~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp: In member function ‘void MenuGL::deleteTextures()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:132:9: error: ‘glDeleteLists’ was not declared in this scope; did you mean ‘createLists’?
+  132 |         glDeleteLists(listChrom, 1);
+      |         ^~~~~~~~~~~~~
+      |         createLists
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp: In member function ‘void MenuGL::createLists(bool)’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:149:30: error: ‘GL_COMPILE’ was not declared in this scope
+  149 |         glNewList(listChrom, GL_COMPILE);
+      |                              ^~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:149:9: error: ‘glNewList’ was not declared in this scope
+  149 |         glNewList(listChrom, GL_COMPILE);
+      |         ^~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:151:9: error: ‘glEndList’ was not declared in this scope
+  151 |         glEndList();
+      |         ^~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp: In member function ‘void MenuGL::drawTitle()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:708:26: error: ‘GL_TEXTURE_GEN_S’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV’?
+  708 |                 glEnable(GL_TEXTURE_GEN_S);
+      |                          ^~~~~~~~~~~~~~~~
+      |                          GL_TEXTURE_ENV
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:709:26: error: ‘GL_TEXTURE_GEN_T’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV’?
+  709 |                 glEnable(GL_TEXTURE_GEN_T);
+      |                          ^~~~~~~~~~~~~~~~
+      |                          GL_TEXTURE_ENV
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MenuGL.cpp:715:25: error: ‘glCallList’ was not declared in this scope
+  715 |                         glCallList(listChrom);
+      |                         ^~~~~~~~~~
+make[1]: *** [/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/Makefile:26: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/MenuGL.o] Error 1
+make[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu'

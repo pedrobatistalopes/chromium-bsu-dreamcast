@@ -1,6 +1,7 @@
 /*
  * Copyright 2008 Tristan Heaven
  * Copyright 2008 Paul Wise
+ * Dreamcast adaptation 2026-11-11: isolated PNG/upload backend.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -10,6 +11,14 @@
 #ifdef HAVE_CONFIG_H
 #include <chromium-bsu-config.h>
 #endif
+
+#if defined(IMAGE_DREAMCAST)
+#include "TextureLoader.h"
+GLuint Image::load(const char* path, ImageMipMap mip, ImageBlend alpha, GLint wrap, GLint min, GLint mag)
+{
+    return dcLoadImage(path, mip, alpha, wrap, min, mag);
+}
+#else
 
 #if IMAGE_SDL
 
@@ -219,3 +228,5 @@ GLuint Image::load(const char *filename, ImageMipMap mipmap, ImageBlend trans, G
 
 	return texture;
 }
+
+#endif // IMAGE_DREAMCAST / original desktop loaders

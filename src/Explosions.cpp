@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: retain existing texture aliases for shared ownership.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -163,6 +164,9 @@ void	Explosions::loadTextures()
 {
 	tex[EnemyDestroyed]	= Image::load(dataLoc("png/enemyExplo.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_LINEAR);
 	tex[EnemyDamage]	= tex[EnemyDestroyed];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[EnemyDamage]);
+#endif
 	tex[EnemyAmmo00]	= Image::load(dataLoc("png/enemyAmmoExplo00.png"));
 	tex[EnemyAmmo01]	= Image::load(dataLoc("png/enemyAmmoExplo01.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_LINEAR);
 	tex[EnemyAmmo02]	= Image::load(dataLoc("png/enemyAmmoExplo02.png"));
@@ -170,6 +174,9 @@ void	Explosions::loadTextures()
 	tex[EnemyAmmo04]	= Image::load(dataLoc("png/enemyAmmoExplo04.png"));
 	tex[HeroDestroyed]	= Image::load(dataLoc("png/enemyExplo.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_LINEAR);
 	tex[HeroDamage]		= tex[HeroDestroyed];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[HeroDamage]);
+#endif
 	tex[HeroAmmo00]		= Image::load(dataLoc("png/heroAmmoExplo00.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_NEAREST);
 	tex[HeroAmmo01]		= Image::load(dataLoc("png/heroAmmoExplo01.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_LINEAR);
 	tex[HeroAmmo02]		= Image::load(dataLoc("png/heroAmmoExplo02.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_CLAMP, GL_NEAREST, GL_LINEAR);
@@ -178,7 +185,13 @@ void	Explosions::loadTextures()
 	tex[PowerBurst]		= Image::load(dataLoc("png/powerUpTex.png"), IMG_NOMIPMAPS, IMG_BLEND3, GL_CLAMP, GL_LINEAR, GL_LINEAR);
 	tex[AddLife]		= Image::load(dataLoc("png/life.png"));
 	tex[LoseLife]		= tex[AddLife];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[LoseLife]);
+#endif
 	tex[ScoreLife]		= tex[AddLife];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[ScoreLife]);
+#endif
 	tex[Electric]		= Image::load(dataLoc("png/electric.png"), IMG_NOMIPMAPS, IMG_BLEND3, GL_REPEAT, GL_LINEAR, GL_LINEAR);
 	tex[Glitter]		= Image::load(dataLoc("png/glitter.png"));
 }

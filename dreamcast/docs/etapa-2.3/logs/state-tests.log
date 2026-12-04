@@ -1,0 +1,1 @@
+PASS: 50 Hz deadlines, backlog retained, 256 analog values/deadzone, silent delayed queue and per-frame requests. CPU only.

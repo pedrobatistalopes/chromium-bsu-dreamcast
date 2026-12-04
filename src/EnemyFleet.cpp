@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: retain existing texture aliases for shared ownership.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -69,7 +70,13 @@ void	EnemyFleet::loadTextures()
 	extraTex[EnemyOmni]		= Image::load(dataLoc("png/enemy01-extra.png"));
 	extraTex[EnemyTank]		= Image::load(dataLoc("png/enemy03-extra.png"));
 	extraTex[EnemyBoss00]	= extraTex[EnemyTank];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(extraTex[EnemyBoss00]);
+#endif
 	extraTex[EnemyBoss01]	= extraTex[EnemyStraight];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(extraTex[EnemyBoss01]);
+#endif
 }
 
 //----------------------------------------------------------
@@ -284,6 +291,19 @@ void	EnemyFleet::update()
 	while(thisEnemy)
 	{
 		thisEnemy->update();
+#ifdef CHROMIUM_DREAMCAST
+        if(thisEnemy->type==EnemyBoss00 || thisEnemy->type==EnemyBoss01) {
+            const int age=thisEnemy->age;
+            static bool invalidBossLogged=false;
+            const bool invalid=!std::isfinite(thisEnemy->pos[0]) || !std::isfinite(thisEnemy->pos[1]);
+            if(age==1 || age==10 || age==30 || age==60 || age==120 || (invalid && !invalidBossLogged)) {
+                std::printf("[boss-motion] type=%d age=%d pos=%.4f,%.4f skill=%.3f speed=%.3f valid=%d\n",
+                    int(thisEnemy->type),age,thisEnemy->pos[0],thisEnemy->pos[1],
+                    game->gameSkill,game->speedAdj,int(!invalid));
+                if(invalid)invalidBossLogged=true;
+            }
+        }
+#endif
 		float p[3] = { thisEnemy->pos[0], thisEnemy->pos[1], thisEnemy->pos[2] };
 
 		//-------------- Add some damage explosions to the bosses so

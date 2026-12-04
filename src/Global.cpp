@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: select provisional silent audio only.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -79,7 +80,7 @@ int Global::tipSuperShield	= 0;
 
 #include "GroundMetal.h"
 
-#if defined(AUDIO_OPENAL)
+#if defined(AUDIO_OPENAL) || defined(AUDIO_DREAMCAST_SILENT) || defined(AUDIO_DREAMCAST)
 #include "AudioOpenAL.h"
 #endif
 #if defined(AUDIO_SDLMIXER)
@@ -137,10 +138,25 @@ void Global::destroy()
 }
 
 //----------------------------------------------------------
+#ifdef CHROMIUM_DREAMCAST
+int Global::recordScoreOnce()
+{
+    if(scoreRank < 0 && gameFrame > 0)
+        scoreRank=HiScore::getInstance()->set(Config::instance()->intSkill(),hero->getScore());
+    return scoreRank;
+}
+#endif
 void Global::newGame()
 {
 	Config *config = Config::instance();
+#ifdef CHROMIUM_DREAMCAST
+    // Retry a failed save when leaving game over, without inserting twice.
+    if(scoreRank>=0) HiScore::getInstance()->saveFile();
+    else recordScoreOnce();
+    scoreRank=-1;
+#else
 	HiScore::getInstance()->set(config->intSkill(), hero->getScore());
+#endif
 	gameSkill = config->gameSkillBase() + 0.5;
 	gameSkill += (gameLevel-1)*0.05;
 	gameFrame = 0;
@@ -221,7 +237,9 @@ void Global::createGame()
 	menu		= new MenuGL();
 	itemAdd		= new ScreenItemAdd();
 
-#if defined(AUDIO_OPENAL) && defined(AUDIO_SDLMIXER)
+#if defined(AUDIO_DREAMCAST_SILENT) || defined(AUDIO_DREAMCAST)
+    audio = new AudioOpenAL();
+#elif defined(AUDIO_OPENAL) && defined(AUDIO_SDLMIXER)
 	if(config->audioType() == Config::AudioOpenAL)
 		audio = new AudioOpenAL();
 	else

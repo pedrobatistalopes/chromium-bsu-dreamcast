@@ -1,0 +1,8 @@
+[timing:startup] createGame_us=6536298
+[boot-marker:9] original game entities and resources constructed
+[memory:resources-loaded] allocated=1061584 free_in_arena=15160 top_releasable=15160 vram_available=65480
+[boot-marker:10] native main loop entered
+[loop] fixed 20000 us logic steps; max debt 100000 us; dropped overdue deadlines are reported
+[maple] controller connected
+
+Fonte: trecho serial fornecido pelo usuário em 2026-11-12. O trecho termina antes da primeira janela de 50 quadros e, por isso, não contém FPS médio, tempos médios ou backlog pós-correção.

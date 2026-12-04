@@ -1,0 +1,336 @@
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-01.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-02.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - cdrom-probe"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-03.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - cdrom-probe"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-04.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - cdrom-probe"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-05.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - cdrom-probe"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-06.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - cdrom-probe"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-07.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-08.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-09.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-10.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-11.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-12.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-13.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-14.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-15.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-16.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-17.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-18.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-19.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-20.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-21.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-22.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-23.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-24.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-25.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-26.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-27.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-28.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-29.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  15160,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.5\\probe-30.png",
+    "title":  "Flycast - cdrom-probe",
+    "all_windows":  [
+                        "Flycast - cdrom-probe",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "exited":  false,
+    "pid":  15160,
+    "exe":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "title":  "Flycast - cdrom-probe",
+    "gdi":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\cdrom-probe-gdi\\cdrom-probe.gdi"
+}

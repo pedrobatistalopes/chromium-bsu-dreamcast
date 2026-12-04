@@ -1,0 +1,139 @@
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-01.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - chromium-marked"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-01.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast Serial Output",
+                        "Flycast - chromium-marked"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-02.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-02.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-03.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-03.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-04.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-04.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-05.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-05.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "CopyFromScreen foreground window",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-06.png",
+    "title":  "Flycast - chromium-marked",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "capture_method":  "PrintWindow fallback",
+    "pid":  14040,
+    "path":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "screenshot":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\docs\\etapa-2.4\\serial-sequence-serial-06.png",
+    "title":  "Flycast Serial Output",
+    "all_windows":  [
+                        "Flycast - chromium-marked",
+                        "Flycast Serial Output"
+                    ]
+}
+{
+    "exited":  false,
+    "pid":  14040,
+    "exe":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\flycast-sandbox\\flycast.exe",
+    "title":  "Flycast - chromium-marked",
+    "gdi":  "\\\\wsl.localhost\\Ubuntu-24.04\\home\\pedro\\Dreamcast\\projetos\\chromium-bsu\\dreamcast\\build\\boot-diagnostic\\chromium-marked.gdi"
+}

@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: CPU sphere UVs; original geometry unchanged.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -2628,6 +2629,16 @@ static float data_Side[][3] = {
 	{ 110.0, 110.0, 110.0 } };
 
 //------------------------------------------------------------------------------
+#ifdef CHROMIUM_DREAMCAST
+#include "Title.h"
+
+void textGeometryBSU (bool full)
+{
+    static dc::TitleMesh mesh(data_Front_Face,data_Front_Bevel,data_Back_Face,
+                              data_Back_Bevel,data_Side);
+    mesh.draw(full);
+}
+#else
 void textGeometryBSU (bool full)
 {
 	int		i = 0;
@@ -2709,3 +2720,4 @@ void textGeometryBSU (bool full)
 	}
 	glEnd();
 }
+#endif

@@ -40,6 +40,10 @@ public:
 	static Global	*getInstance();
 	static void		destroy();
 
+#ifdef CHROMIUM_DREAMCAST
+    int scoreRank = -1;
+    int recordScoreOnce();
+#endif
 	void		newGame();
 	void		gotoNextLevel();
 

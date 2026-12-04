@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: select FreeType backend, rendering logic retained.
  * Copyright 2008 Paul Wise
  *
  * "Chromium B.S.U." is free software; you can redistribute
@@ -42,7 +43,7 @@
 #if defined(TEXT_GLC)
 #include "TextGLC.h"
 #endif
-#if defined(TEXT_FTGL)
+#if defined(TEXT_FTGL) || defined(TEXT_DREAMCAST)
 #include "TextFTGL.h"
 #endif
 
@@ -64,6 +65,11 @@
 
 #include "GroundMetal.h"
 #include "GroundSea.h"
+#ifdef CHROMIUM_DREAMCAST
+#include "Telemetry.h"
+#include "Vmu.h"
+#include <arch/timer.h>
+#endif
 
 //====================================================================
 MainGL::MainGL()
@@ -129,7 +135,9 @@ int MainGL::initGL()
 void MainGL::loadTextures()
 {
 	try {
-#if defined(TEXT_GLC) && defined(TEXT_FTGL)
+#if defined(TEXT_DREAMCAST)
+        game->text = new TextFTGL();
+#elif defined(TEXT_GLC) && defined(TEXT_FTGL)
 		Config *config = Config::instance();
 		if(config->textType() == Config::TextGLC)
 			game->text = new TextGLC();
@@ -165,6 +173,21 @@ void MainGL::deleteTextures()
 //----------------------------------------------------------
 void MainGL::drawGL()
 {
+	#ifdef CHROMIUM_DREAMCAST
+	// KOS/GLdc share state across every original draw helper. Establish the
+	// original renderer's required baseline at each presented frame boundary.
+	glMatrixMode(GL_MODELVIEW);
+	glEnable(GL_TEXTURE_2D);
+	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+	if(game->frame == 0) {
+		GLint binding = 0;
+		GLboolean textureEnabled = GL_FALSE;
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+		glGetBooleanv(GL_TEXTURE_2D, &textureEnabled);
+		std::printf("[render-state] first-frame texture2d=%d matrix_mode=MODELVIEW binding=%d env=MODULATE\n",
+			int(textureEnabled), int(binding));
+	}
+	#endif
 	switch(game->gameMode)
 	{
 		case Global::Game:
@@ -188,6 +211,9 @@ void MainGL::drawGL()
 //----------------------------------------------------------
 void MainGL::drawGameGL()
 {
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t updateStart = 0;
+	#endif
 	Config *config = Config::instance();
 	//-- Clear buffers
 	glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -198,6 +224,9 @@ void MainGL::drawGameGL()
 	glTranslatef(0.0, 0.0, config->zTrans());
 //	glTranslatef(0.0, 5.0, -12.0);
 
+	#ifdef CHROMIUM_DREAMCAST
+	updateStart = timer_us_gettime64();
+	#endif
 	if(!game->game_pause)
 	{
 		//-- Add items to scene
@@ -222,38 +251,80 @@ void MainGL::drawGameGL()
 		game->hero->update();
 		game->gameFrame++;
 	}
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t renderStart = timer_us_gettime64();
+	dc::timingRecordUpdate(renderStart-updateStart);
+	#endif
 
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 	//-- Draw background
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderScene);
+	#endif
 	game->ground->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderScene,timer_us_gettime64()-componentStart);
+	#endif
 
 	//-- Draw actors
+	#ifdef CHROMIUM_DREAMCAST
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderEnemies);
+	#endif
 	game->enemyFleet->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderEnemies,timer_us_gettime64()-componentStart);
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderHero);
+	#endif
 	game->hero->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderHero,timer_us_gettime64()-componentStart);
+	#endif
 
 	if(config->gfxLevel() > 0)
 		game->statusDisplay->darkenGL();
 
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 
+	#ifdef CHROMIUM_DREAMCAST
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderPowerups);
+	#endif
 	game->powerUps->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderPowerups,timer_us_gettime64()-componentStart);
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderProjectiles);
+	#endif
 
 	//-- Draw ammo
 	game->heroAmmo->drawGL();
 	game->enemyAmmo->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderProjectiles,timer_us_gettime64()-componentStart);
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderEffects);
+	#endif
 
 	//-- Draw explosions
 	game->explosions->drawGL();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderEffects,timer_us_gettime64()-componentStart);
+	componentStart=timer_us_gettime64(); dc::timingBeginRenderGroup(dc::RenderHud);
+	#endif
 
 	//-- Draw stats
 	game->statusDisplay->drawGL(game->hero);
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingEndRenderGroup(dc::RenderHud,timer_us_gettime64()-componentStart);
+	dc::timingRecordRender(timer_us_gettime64()-renderStart);
+	#endif
 
 }
 
 //----------------------------------------------------------
 void MainGL::drawDeadGL()
 {
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t updateStart = 0;
+	#endif
 	Config *config = Config::instance();
 	game->heroDeath--;
 
@@ -270,6 +341,9 @@ void MainGL::drawDeadGL()
 	else
 		glTranslatef(0.0, 0.0, config->zTrans());
 
+	#ifdef CHROMIUM_DREAMCAST
+	updateStart = timer_us_gettime64();
+	#endif
 	//-- Add items to scene
 	game->itemAdd->putScreenItems();
 	//-- Update scene
@@ -282,6 +356,10 @@ void MainGL::drawDeadGL()
 	game->audio->update();
 	game->hero->update();
 	game->gameFrame++;
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t renderStart = timer_us_gettime64();
+	dc::timingRecordUpdate(renderStart-updateStart);
+	#endif
 
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	//-- Draw background
@@ -306,25 +384,45 @@ void MainGL::drawDeadGL()
 	float	heroScore = game->hero->getScore();
 	HiScore *hiScore = HiScore::getInstance();
 	char buffer[256];
-	if(hiScore->check(skill, heroScore) == 1)
+#ifdef CHROMIUM_DREAMCAST
+    // Save once after the death animation; newGame() won't insert it again.
+    if(game->heroDeath <= 0) game->recordScoreOnce();
+    const int rank=game->scoreRank>=0 ? game->scoreRank : hiScore->check(skill,heroScore);
+#else
+    const int rank=hiScore->check(skill,heroScore);
+#endif
+	if(rank == 1)
 	{
 		sprintf(buffer, _("new high score!\n\n%d"), (int)heroScore);
-		drawTextGL(buffer, game->heroDeath, 0.15);
+
 	}
-	else if(hiScore->check(skill, heroScore) > 1)
+	else if(rank > 1)
 	{
-		sprintf(buffer, _("n o t   b a d !\nrank : %d\n\n%d"), hiScore->check(skill, heroScore), (int)heroScore);
-		drawTextGL(buffer, game->heroDeath, 0.15);
+		sprintf(buffer, _("n o t   b a d !\nrank : %d\n\n%d"), rank, (int)heroScore);
+
 	}
 	else
 	{
-		drawTextGL(_("l o s e r"), game->heroDeath, 0.25);
+		std::strcpy(buffer,_("l o s e r"));
 	}
+#ifdef CHROMIUM_DREAMCAST
+    if(game->scoreRank>=0) {
+        const size_t used=std::strlen(buffer);
+        std::snprintf(buffer+used,128-used,"\n\n%s",dc::vmuStatus());
+    }
+#endif
+    drawTextGL(buffer,game->heroDeath,rank>0 ? 0.15f : 0.25f);
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingRecordRender(timer_us_gettime64()-renderStart);
+	#endif
 }
 
 //----------------------------------------------------------
 void MainGL::drawSuccessGL()
 {
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t updateStart = timer_us_gettime64();
+	#endif
 	Config *config = Config::instance();
 	game->heroSuccess--;
 
@@ -334,6 +432,10 @@ void MainGL::drawSuccessGL()
 		game->gameMode = Global::Game;
 		game->audio->setMusicMode(Audio::MusicGame);
 		game->audio->setMusicVolume(config->volMusic());
+		#ifdef CHROMIUM_DREAMCAST
+		dc::timingRecordUpdate(timer_us_gettime64()-updateStart);
+		dc::timingRecordRender(0);
+		#endif
 		return;
 	}
 
@@ -352,11 +454,18 @@ void MainGL::drawSuccessGL()
 	glTranslatef(0.0, 0.0, config->zTrans());
 
 	//-- Update scene
+	#ifdef CHROMIUM_DREAMCAST
+	updateStart = timer_us_gettime64();
+	#endif
 	game->enemyFleet->update();
 	game->explosions->update();
 	game->heroAmmo->updateAmmo();
 	game->hero->update();
 	game->audio->update();
+	#ifdef CHROMIUM_DREAMCAST
+	uint64_t renderStart = timer_us_gettime64();
+	dc::timingRecordUpdate(renderStart-updateStart);
+	#endif
 
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	//-- Draw background
@@ -387,6 +496,9 @@ void MainGL::drawSuccessGL()
 //	}
 
 	drawTextGL(buffer, game->heroSuccess, 0.15);
+	#ifdef CHROMIUM_DREAMCAST
+	dc::timingRecordRender(timer_us_gettime64()-renderStart);
+	#endif
 }
 
 //----------------------------------------------------------

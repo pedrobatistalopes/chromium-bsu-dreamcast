@@ -1,5 +1,6 @@
 /*
  * Copyright 2009 Paul Wise
+ * Dreamcast adaptation 2026-11-11: original Text interface via FreeType.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -10,7 +11,17 @@
 #include <chromium-bsu-config.h>
 #endif
 
-#ifdef TEXT_FTGL
+#ifdef TEXT_DREAMCAST
+#include "TextFTGL.h"
+#include "Font.h"
+#include "Telemetry.h"
+#include <arch/timer.h>
+TextFTGL::TextFTGL():font(new dc::Font()) {}
+TextFTGL::~TextFTGL(){delete font;}
+void TextFTGL::Render(const char* text,int len){uint64_t start=timer_us_gettime64();dc::timingBeginRenderGroup(dc::RenderHudText);font->render(text,len);dc::timingEndRenderGroup(dc::RenderHudText,timer_us_gettime64()-start);}
+float TextFTGL::Advance(const char* text,int len){return font->advance(text,len);}
+float TextFTGL::LineHeight(const char*,int){return font->lineHeight();}
+#elif defined(TEXT_FTGL)
 
 #include "gettext.h"
 

@@ -1,0 +1,58 @@
+codec OK
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: write failed - scores in RAM
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU: not connected - scores in RAM
+[vmu] VMU: not connected - scores in RAM
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: full - needs 2 blocks
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: read error - save left untouched
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: write failed - scores in RAM
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: save verification failed
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+save/load/overwrite/LCD OK
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU: read error - save left untouched
+[vmu] VMU A1: read error - save left untouched
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU: card removed - scores in RAM
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU A1: different save - restart to load
+[vmu] VMU A1: no save yet - needs 2 blocks
+[vmu] VMU A1: saving... do not remove card
+[vmu] VMU A1: scores saved (2 blocks)
+[vmu] VMU A1: scores loaded (2 blocks)
+[vmu] VMU A2: scores loaded (2 blocks)
+[vmu] VMU A2: saving... do not remove card
+[vmu] VMU A2: scores saved (2 blocks)
+PASS: codec, CRC, two-block package, save/load, full/absent/removed/corrupt cards, IO failures, multiple cards, LCD attachment; host mocks only

@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: explicit unsampled edge-clamp border handling.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -81,7 +82,15 @@ void StatusDisplay::loadTextures()
 #endif
 
 	statTex      = Image::load(dataLoc("png/statBar.png"), IMG_NOMIPMAPS, IMG_BLEND1, GL_REPEAT, GL_NEAREST, GL_NEAREST);
+#ifdef CHROMIUM_DREAMCAST
+	// GLdc maps GL_LINEAR_MIPMAP_LINEAR to PVR TRILINEAR2, which is only
+	// the second weighted pass. These translucent HUD draws have one pass;
+	// use bilinear sampling with a nearest mip level to retain full intensity.
+	shldTex      = Image::load(dataLoc("png/shields.png"), IMG_SIMPLEMIPMAPS, IMG_BLEND1, clamp, GL_LINEAR_MIPMAP_NEAREST, GL_LINEAR);
+	std::puts("[render:hud-shields] single-pass bilinear mip filter (GL_LINEAR_MIPMAP_NEAREST)");
+#else
 	shldTex      = Image::load(dataLoc("png/shields.png"), IMG_SIMPLEMIPMAPS, IMG_BLEND1, clamp, GL_LINEAR_MIPMAP_LINEAR, GL_LINEAR);
+#endif
 	topTex       = Image::load(dataLoc("png/stat-top.png"), IMG_NOMIPMAPS, IMG_BLEND1, clamp, GL_LINEAR, GL_NEAREST);
 	heroSuperTex = Image::load(dataLoc("png/heroSuper.png"), IMG_NOMIPMAPS, IMG_ALPHA, clamp, GL_LINEAR, GL_LINEAR);
 	heroShieldTex = Image::load(dataLoc("png/heroShields.png"), IMG_NOMIPMAPS, IMG_BLEND2, clamp, GL_LINEAR, GL_LINEAR);
@@ -120,23 +129,76 @@ void StatusDisplay::deleteTextures()
 void StatusDisplay::darkenGL()
 {
 	//-- sidebars
+	static bool sidebarTextureStateLogged = false;
+	if(!sidebarTextureStateLogged) {
+		GLint binding = 0;
+		GLboolean enabled = GL_FALSE;
+		glGetBooleanv(GL_TEXTURE_2D, &enabled);
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+		GLfloat matrix[16];
+		glGetFloatv(GL_TEXTURE_MATRIX, matrix);
+		std::printf("[render-state:sidebars] texture2d-before=%d binding-before=%d blend=%d alpha-test=%d gfx=%d tex-matrix=%0.3f,%0.3f\n",
+			int(enabled), int(binding), int(glIsEnabled(GL_BLEND)),
+			int(glIsEnabled(GL_ALPHA_TEST)), Config::instance()->gfxLevel(),
+			matrix[0], matrix[5]);
+		sidebarTextureStateLogged = true;
+	}
+	// Text rendering and other GLdc passes may leave texturing disabled. These
+	// quads sample shields.png, so restore the required state at this boundary.
+	glEnable(GL_TEXTURE_2D);
+#ifndef CHROMIUM_DC_DIAG_SOLID_SIDEBARS
 	glBindTexture(GL_TEXTURE_2D, shldTex);
-	glBegin(GL_QUADS);
+	static bool sidebarBoundStateLogged = false;
+	if(!sidebarBoundStateLogged) {
+		GLint binding = 0;
+		GLfloat matrix[16];
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+		glGetFloatv(GL_TEXTURE_MATRIX, matrix);
+		std::printf("[render-state:sidebars-bound] binding=%d expected=%u tex-matrix=%0.3f,%0.3f\n",
+			int(binding), unsigned(shldTex), matrix[0], matrix[5]);
+		sidebarBoundStateLogged = true;
+	}
+	#ifdef CHROMIUM_DC_DIAG_TEXTURE_SIDEBARS
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glColor4f(1.0, 1.0, 1.0, 1.0);
+	#else
 	glColor4f(0.25, 0.2, 0.2, 0.6);
+	#endif
+	glBegin(GL_QUADS);
 		glTexCoord2f(0.0,  0.0); glVertex3f( -9.2,  8.5, 25.0);
 		glTexCoord2f(1.0,  0.0); glVertex3f(-11.5,  8.5, 25.0);
+	#ifndef CHROMIUM_DC_DIAG_TEXTURE_SIDEBARS
 	glColor4f(0.25, 0.25, 0.35, 0.6);
+	#endif
 		glTexCoord2f(1.0,  1.7); glVertex3f(-11.5, -8.5, 25.0);
 		glTexCoord2f(0.0,  1.7); glVertex3f( -9.2, -8.5, 25.0);
 
+	#ifndef CHROMIUM_DC_DIAG_TEXTURE_SIDEBARS
 	glColor4f(0.25, 0.2, 0.2, 0.6);
+	#endif
 		glTexCoord2f(1.0, 0.0); glVertex3f( 11.5,  8.5, 25.0);
 		glTexCoord2f(0.0, 0.0); glVertex3f(  9.2,  8.5, 25.0);
+	#ifndef CHROMIUM_DC_DIAG_TEXTURE_SIDEBARS
 	glColor4f(0.25, 0.25, 0.35, 0.6);
+	#endif
 		glTexCoord2f(0.0, 1.7); glVertex3f(  9.2, -8.5, 25.0);
 		glTexCoord2f(1.0, 1.7); glVertex3f( 11.5, -8.5, 25.0);
 
 	glEnd();
+#else
+	// Diagnostic only: preserve the exact two sidebar quads but bypass texture
+	// sampling and blending to determine whether their geometry is visible.
+	glDisable(GL_TEXTURE_2D);
+	glColor4f(1.0, 0.0, 1.0, 1.0);
+	glBegin(GL_QUADS);
+	glVertex3f(-9.2, 8.5, 25.0); glVertex3f(-11.5, 8.5, 25.0);
+	glVertex3f(-11.5, -8.5, 25.0); glVertex3f(-9.2, -8.5, 25.0);
+	glVertex3f(11.5, 8.5, 25.0); glVertex3f(9.2, 8.5, 25.0);
+	glVertex3f(9.2, -8.5, 25.0); glVertex3f(11.5, -8.5, 25.0);
+	glEnd();
+	glEnable(GL_TEXTURE_2D);
+#endif
 }
 
 //----------------------------------------------------------
@@ -186,6 +248,20 @@ void StatusDisplay::drawGL(HeroAircraft	*hero)
 			game->text->Render(scoreBuf);
 		glPopMatrix();
 	}
+
+	static bool hudTextureStateLogged = false;
+	if(!hudTextureStateLogged) {
+		GLint binding = 0;
+		GLboolean enabled = GL_FALSE;
+		glGetBooleanv(GL_TEXTURE_2D, &enabled);
+		glGetIntegerv(GL_TEXTURE_BINDING_2D, &binding);
+		std::printf("[render-state:hud-before] texture2d=%d binding=%d\n",
+			int(enabled), int(binding));
+		hudTextureStateLogged = true;
+	}
+	// Score/FPS text backends can alter GL_TEXTURE_2D state. All following HUD
+	// sprites and bars require their bound textures.
+	glEnable(GL_TEXTURE_2D);
 
 	//-- draw ship lives
 	glPushMatrix();
@@ -540,13 +616,23 @@ void StatusDisplay::drawGL(HeroAircraft	*hero)
 		{
 			glColor4fv(statClrWarn);
 			if(config->texBorder())
+#ifdef CHROMIUM_DREAMCAST
+                dcTextureBorderColor(statClrWarn );
+#else
+
 				glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrWarn );
+#endif
 		}
 		else
 		{
 			glColor4f(0.9+dc, 0.6+dc, 0.7+dc, 0.5+damageAlpha);
 			if(config->texBorder())
+#ifdef CHROMIUM_DREAMCAST
+                dcTextureBorderColor(statClrZero );
+#else
+
 				glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrZero );
+#endif
 		}
 		//-- Life
 		glPushMatrix();
@@ -689,4 +775,46 @@ void StatusDisplay::drawGL(HeroAircraft	*hero)
 		game->text->Render(str);
 		glPopMatrix();
 	}
+
+#ifdef CHROMIUM_DC_DIAG_STATUS_PRISMS
+	// Diagnostic A/B: paint opaque wireframe-free prisms at the original 3D
+	// shield/life positions. This bypasses texture sampling, blending and face
+	// culling while retaining the game's projection and coordinates.
+	static bool prismDiagLogged = false;
+	GLboolean dcTextureEnabled = GL_FALSE;
+	glGetBooleanv(GL_TEXTURE_2D, &dcTextureEnabled);
+	if(!prismDiagLogged) {
+		std::printf("[render-state:status-prisms] gfx=%d texture=%d blend=%d cull=%d z=25\n",
+			config->gfxLevel(), int(dcTextureEnabled),
+			int(glIsEnabled(GL_BLEND)), int(glIsEnabled(GL_CULL_FACE)));
+		prismDiagLogged = true;
+	}
+	GLboolean wasTexture = GL_FALSE;
+	glGetBooleanv(GL_TEXTURE_2D, &wasTexture);
+	GLboolean wasBlend = glIsEnabled(GL_BLEND);
+	GLboolean wasCull = glIsEnabled(GL_CULL_FACE);
+	GLboolean wasAlpha = glIsEnabled(GL_ALPHA_TEST);
+	glDisable(GL_TEXTURE_2D);
+	glDisable(GL_BLEND);
+	glDisable(GL_ALPHA_TEST);
+	glDisable(GL_CULL_FACE);
+	for(int side = 0; side < 2; ++side) {
+		const float cx = side ? -statPosShld[0] : statPosShld[0];
+		const float half = 0.5f;
+		glColor4f(side ? 1.0f : 0.0f, side ? 0.0f : 0.7f, 1.0f, 1.0f);
+		glBegin(GL_QUADS);
+		// front, back, left, right, top and bottom faces
+		glVertex3f(cx-half,-7.8f,25.5f); glVertex3f(cx+half,-7.8f,25.5f); glVertex3f(cx+half,-1.8f,25.5f); glVertex3f(cx-half,-1.8f,25.5f);
+		glVertex3f(cx+half,-7.8f,24.5f); glVertex3f(cx-half,-7.8f,24.5f); glVertex3f(cx-half,-1.8f,24.5f); glVertex3f(cx+half,-1.8f,24.5f);
+		glVertex3f(cx-half,-7.8f,24.5f); glVertex3f(cx-half,-7.8f,25.5f); glVertex3f(cx-half,-1.8f,25.5f); glVertex3f(cx-half,-1.8f,24.5f);
+		glVertex3f(cx+half,-7.8f,25.5f); glVertex3f(cx+half,-7.8f,24.5f); glVertex3f(cx+half,-1.8f,24.5f); glVertex3f(cx+half,-1.8f,25.5f);
+		glVertex3f(cx-half,-1.8f,25.5f); glVertex3f(cx+half,-1.8f,25.5f); glVertex3f(cx+half,-1.8f,24.5f); glVertex3f(cx-half,-1.8f,24.5f);
+		glVertex3f(cx-half,-7.8f,24.5f); glVertex3f(cx+half,-7.8f,24.5f); glVertex3f(cx+half,-7.8f,25.5f); glVertex3f(cx-half,-7.8f,25.5f);
+		glEnd();
+	}
+	if(wasTexture) glEnable(GL_TEXTURE_2D); else glDisable(GL_TEXTURE_2D);
+	if(wasBlend) glEnable(GL_BLEND); else glDisable(GL_BLEND);
+	if(wasCull) glEnable(GL_CULL_FACE); else glDisable(GL_CULL_FACE);
+	if(wasAlpha) glEnable(GL_ALPHA_TEST); else glDisable(GL_ALPHA_TEST);
+#endif
 }

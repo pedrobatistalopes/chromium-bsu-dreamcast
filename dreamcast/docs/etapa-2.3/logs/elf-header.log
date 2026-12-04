@@ -1,0 +1,30 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           Renesas / SuperH SH
+  Version:                           0x1
+  Entry point address:               0x8c010000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          11155448 (bytes into file)
+  Flags:                             0xc, sh4a
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         25
+  Section header string table index: 24
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  LOAD           0x000080 0x8c010000 0x8c010000 0x176739 0x176739 R E 0x80
+  LOAD           0x1767bc 0x8c1867bc 0x8c1867bc 0x27e30 0x36fb8 RW  0x80
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text .init .fini .rodata .eh_frame .gcc_except_table 
+   01     .ctors .dtors .data .got .bss 

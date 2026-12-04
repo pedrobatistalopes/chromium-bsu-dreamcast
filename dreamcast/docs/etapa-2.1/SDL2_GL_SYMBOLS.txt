@@ -1,0 +1,4 @@
+Filtered nm of installed SDL2 archive; no DREAMCAST_GL_* or glKos references found.
+/home/pedro/Dreamcast/sdk/kos/addons/lib/dreamcast/libSDL2.a:SDL_video.c.obj:00000000 T _SDL_GL_CreateContext
+/home/pedro/Dreamcast/sdk/kos/addons/lib/dreamcast/libSDL2.a:SDL_video.c.obj:00000000 T _SDL_GL_SwapWindow
+/home/pedro/Dreamcast/sdk/kos/addons/lib/dreamcast/libSDL2.a:SDL_video.c.obj:00000000 T _SDL_GL_SwapWindowWithResult

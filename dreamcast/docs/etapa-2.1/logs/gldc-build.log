@@ -1,0 +1,334 @@
+cmake -S /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc -B /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc -DCMAKE_TOOLCHAIN_FILE=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/toolchains/Dreamcast.cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_SAMPLES=OFF -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix
+-- The C compiler identification is GNU 13.2.0
+-- The CXX compiler identification is GNU 13.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pvr_scene_begin_rtt
+-- Looking for pvr_scene_begin_rtt - not found
+
+Compiling using backend: kospvr
+
+-- Configuring done (2.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc
+cmake --build /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc --parallel 2
+gmake[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/cmake -S/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc -B/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[2]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GL.dir/build.make CMakeFiles/GL.dir/depend
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+cd /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles/GL.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GL.dir/build.make CMakeFiles/GL.dir/build
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[  4%] Building C object CMakeFiles/GL.dir/containers/aligned_vector.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/containers/aligned_vector.c.obj -MF CMakeFiles/GL.dir/containers/aligned_vector.c.obj.d -o CMakeFiles/GL.dir/containers/aligned_vector.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/aligned_vector.c
+[  9%] Building C object CMakeFiles/GL.dir/containers/named_array.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/containers/named_array.c.obj -MF CMakeFiles/GL.dir/containers/named_array.c.obj.d -o CMakeFiles/GL.dir/containers/named_array.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/named_array.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/../GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/../GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/aligned_vector.c:8:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/../GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/../GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 13%] Building C object CMakeFiles/GL.dir/containers/stack.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/containers/stack.c.obj -MF CMakeFiles/GL.dir/containers/stack.c.obj.d -o CMakeFiles/GL.dir/containers/stack.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/stack.c
+[ 18%] Building C object CMakeFiles/GL.dir/GL/attributes.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/attributes.c.obj -MF CMakeFiles/GL.dir/GL/attributes.c.obj.d -o CMakeFiles/GL.dir/GL/attributes.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/attributes.c
+[ 22%] Building C object CMakeFiles/GL.dir/GL/draw.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/draw.c.obj -MF CMakeFiles/GL.dir/GL/draw.c.obj.d -o CMakeFiles/GL.dir/GL/draw.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/attributes.c:8:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:9:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c: In function ‘apply_exact_scissor_clip’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                             ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:939:20: note: in expansion of macro ‘CLAMP’
+  939 |     r.x0 = (float) CLAMP(sx, 0, target_width);
+      |                    ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:80: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                                                ^~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:939:20: note: in expansion of macro ‘CLAMP’
+  939 |     r.x0 = (float) CLAMP(sx, 0, target_width);
+      |                    ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:38: warning: comparison of unsigned expression in ‘< 0’ is always false [-Wtype-limits]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                      ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:940:20: note: in expansion of macro ‘CLAMP’
+  940 |     r.x1 = (float) CLAMP(sx + sw, 0, target_width);
+      |                    ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:38: warning: comparison of unsigned expression in ‘< 0’ is always false [-Wtype-limits]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                      ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:941:20: note: in expansion of macro ‘CLAMP’
+  941 |     r.y0 = (float) CLAMP(target_height - sy - sh, 0, target_height);
+      |                    ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:38: warning: comparison of unsigned expression in ‘< 0’ is always false [-Wtype-limits]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                      ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:942:20: note: in expansion of macro ‘CLAMP’
+  942 |     r.y1 = (float) CLAMP(target_height - sy, 0, target_height);
+      |                    ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c: At top level:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:437:21: warning: ‘F4ZERO’ defined but not used [-Wunused-const-variable=]
+  437 | static const Float4 F4ZERO = {0.0f, 0.0f, 0.0f, 0.0f};
+      |                     ^~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:436:21: warning: ‘F2ZERO’ defined but not used [-Wunused-const-variable=]
+  436 | static const Float2 F2ZERO = {0.0f, 0.0f};
+      |                     ^~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:435:21: warning: ‘F3Z’ defined but not used [-Wunused-const-variable=]
+  435 | static const Float3 F3Z = {0.0f, 0.0f, 1.0f};
+      |                     ^~~
+[ 27%] Building C object CMakeFiles/GL.dir/GL/error.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/error.c.obj -MF CMakeFiles/GL.dir/GL/error.c.obj.d -o CMakeFiles/GL.dir/GL/error.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/error.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/error.c:13:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 31%] Building C object CMakeFiles/GL.dir/GL/flush.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/flush.c.obj -MF CMakeFiles/GL.dir/GL/flush.c.obj.d -o CMakeFiles/GL.dir/GL/flush.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/flush.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/flush.c:3:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 36%] Building C object CMakeFiles/GL.dir/GL/fog.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/fog.c.obj -MF CMakeFiles/GL.dir/GL/fog.c.obj.d -o CMakeFiles/GL.dir/GL/fog.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/fog.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/fog.c:7:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/fog.c: In function ‘glFogi’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/fog.c:78:25: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+   78 |             if(FOG.MODE != param) {
+      |                         ^~
+[ 40%] Building C object CMakeFiles/GL.dir/GL/framebuffer.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/framebuffer.c.obj -MF CMakeFiles/GL.dir/GL/framebuffer.c.obj.d -o CMakeFiles/GL.dir/GL/framebuffer.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/framebuffer.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/framebuffer.c:4:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 45%] Building C object CMakeFiles/GL.dir/GL/immediate.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/immediate.c.obj -MF CMakeFiles/GL.dir/GL/immediate.c.obj.d -o CMakeFiles/GL.dir/GL/immediate.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/immediate.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/immediate.c:14:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 50%] Building C object CMakeFiles/GL.dir/GL/lighting.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/lighting.c.obj -MF CMakeFiles/GL.dir/GL/lighting.c.obj.d -o CMakeFiles/GL.dir/GL/lighting.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/lighting.c
+[ 54%] Building C object CMakeFiles/GL.dir/GL/matrix.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/matrix.c.obj -MF CMakeFiles/GL.dir/GL/matrix.c.obj.d -o CMakeFiles/GL.dir/GL/matrix.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/lighting.c:6:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c:5:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c: At top level:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c:199:1: warning: ‘static’ is not at beginning of declaration [-Wold-style-declaration]
+  199 | void GL_FORCE_INLINE _glMultMatrix(const Matrix4x4* mat) {
+      | ^~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c:199:1: warning: ‘inline’ is not at beginning of declaration [-Wold-style-declaration]
+[ 59%] Building C object CMakeFiles/GL.dir/GL/state.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/state.c.obj -MF CMakeFiles/GL.dir/GL/state.c.obj.d -o CMakeFiles/GL.dir/GL/state.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c
+[ 63%] Building C object CMakeFiles/GL.dir/GL/texture.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/texture.c.obj -MF CMakeFiles/GL.dir/GL/texture.c.obj.d -o CMakeFiles/GL.dir/GL/texture.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:6:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c: In function ‘_glApplyScissor’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                             ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1074:10: note: in expansion of macro ‘CLAMP’
+ 1074 |     x0 = CLAMP(x0, 0, target_width);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:80: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                                                ^~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1074:10: note: in expansion of macro ‘CLAMP’
+ 1074 |     x0 = CLAMP(x0, 0, target_width);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                             ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1075:10: note: in expansion of macro ‘CLAMP’
+ 1075 |     y0 = CLAMP(y0, 0, target_height);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:80: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                                                ^~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1075:10: note: in expansion of macro ‘CLAMP’
+ 1075 |     y0 = CLAMP(y0, 0, target_height);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                             ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1076:10: note: in expansion of macro ‘CLAMP’
+ 1076 |     x1 = CLAMP(x1, 0, target_width);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:80: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                                                ^~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1076:10: note: in expansion of macro ‘CLAMP’
+ 1076 |     x1 = CLAMP(x1, 0, target_width);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:61: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                             ^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1077:10: note: in expansion of macro ‘CLAMP’
+ 1077 |     y1 = CLAMP(y1, 0, target_height);
+      |          ^~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:517:80: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  517 | #define CLAMP( X, _MIN, _MAX )  ( (X)<(_MIN) ? (_MIN) : ((X)>(_MAX) ? (_MAX) : (X)) )
+      |                                                                                ^~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c:1077:10: note: in expansion of macro ‘CLAMP’
+ 1077 |     y1 = CLAMP(y1, 0, target_height);
+      |          ^~~~~
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c:1:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c: In function ‘glCompressedTexSubImage2DARB’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c:1100:50: warning: unused parameter ‘level’ [-Wunused-parameter]
+ 1100 |                                            GLint level,
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c:1105:51: warning: unused parameter ‘format’ [-Wunused-parameter]
+ 1105 |                                            GLenum format,
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c: In function ‘_glTexImage2DValidate’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c:1695:95: warning: unused parameter ‘internalFormat’ [-Wunused-parameter]
+ 1695 | static bool _glTexImage2DValidate(const TextureObject* txr, GLenum target, GLint level, GLint internalFormat, GLint cleanInternalFormat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type) {
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c: In function ‘glColorTableEXT’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c:2436:20: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+ 2436 |         if (target == GL_SHARED_TEXTURE_PALETTE_0_KOS + i) {
+      |                    ^~
+[ 68%] Building C object CMakeFiles/GL.dir/GL/tnl_effects.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/tnl_effects.c.obj -MF CMakeFiles/GL.dir/GL/tnl_effects.c.obj.d -o CMakeFiles/GL.dir/GL/tnl_effects.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/tnl_effects.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/tnl_effects.c:9:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+[ 72%] Building C object CMakeFiles/GL.dir/GL/util.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/util.c.obj -MF CMakeFiles/GL.dir/GL/util.c.obj.d -o CMakeFiles/GL.dir/GL/util.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/private.h:9,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c:1:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c: In function ‘_glPackHalfFloat’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c:18:21: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+   18 |     uint32_t ia = *((uint32_t*) &f);
+      |                    ~^~~~~~~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c: In function ‘_glUnpackHalfFloat’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c:58:22: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+   58 |             return *((float*)(&sign)); // Zero
+      |                     ~^~~~~~~~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c:70:18: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+   70 |         return *((float*)(&tmp)); // Inf or NaN
+      |                 ~^~~~~~~~~~~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c:77:14: warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
+   77 |     return *((float*) (&f_bits));
+      |             ~^~~~~~~~~~~~~~~~~~~
+[ 77%] Building C object CMakeFiles/GL.dir/GL/alloc/alloc.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/alloc/alloc.c.obj -MF CMakeFiles/GL.dir/GL/alloc/alloc.c.obj.d -o CMakeFiles/GL.dir/GL/alloc/alloc.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/alloc/alloc.c
+[ 81%] Building C object CMakeFiles/GL.dir/version.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/version.c.obj -MF CMakeFiles/GL.dir/version.c.obj.d -o CMakeFiles/GL.dir/version.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/version.c
+[ 86%] Building C object CMakeFiles/GL.dir/GL/platforms/sh4.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -std=gnu99 -DFRAME_POINTERS -fno-omit-frame-pointer -Wall -Wextra -MD -MT CMakeFiles/GL.dir/GL/platforms/sh4.c.obj -MF CMakeFiles/GL.dir/GL/platforms/sh4.c.obj.d -o CMakeFiles/GL.dir/GL/platforms/sh4.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.c
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/../platform.h:519,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.c:4:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/../platforms/sh4.h: In function ‘TransformVec4’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/../platforms/sh4.h:139:34: warning: unused parameter ‘x’ [-Wunused-parameter]
+  139 | inline void TransformVec4(float* x) {
+      |                           ~~~~~~~^
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.c: In function ‘InitGPU’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.c:78:5: warning: missing initializer for field ‘vbuf_doublebuf_disabled’ of ‘pvr_init_params_t’ [-Wmissing-field-initializers]
+   78 |     };
+      |     ^
+In file included from /home/pedro/Dreamcast/sdk/kos/include/kos.h:107,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/../platforms/sh4.h:3:
+/home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include/dc/pvr.h:1031:13: note: ‘vbuf_doublebuf_disabled’ declared here
+ 1031 |     int     vbuf_doublebuf_disabled;
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+[ 90%] Linking C static library libGL.a
+/usr/bin/cmake -P CMakeFiles/GL.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GL.dir/link.txt --verbose=1
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ar qc libGL.a CMakeFiles/GL.dir/containers/aligned_vector.c.obj CMakeFiles/GL.dir/containers/named_array.c.obj CMakeFiles/GL.dir/containers/stack.c.obj CMakeFiles/GL.dir/GL/attributes.c.obj CMakeFiles/GL.dir/GL/draw.c.obj CMakeFiles/GL.dir/GL/error.c.obj CMakeFiles/GL.dir/GL/flush.c.obj CMakeFiles/GL.dir/GL/fog.c.obj CMakeFiles/GL.dir/GL/framebuffer.c.obj CMakeFiles/GL.dir/GL/immediate.c.obj CMakeFiles/GL.dir/GL/lighting.c.obj CMakeFiles/GL.dir/GL/matrix.c.obj CMakeFiles/GL.dir/GL/state.c.obj CMakeFiles/GL.dir/GL/texture.c.obj CMakeFiles/GL.dir/GL/tnl_effects.c.obj CMakeFiles/GL.dir/GL/util.c.obj CMakeFiles/GL.dir/GL/alloc/alloc.c.obj CMakeFiles/GL.dir/version.c.obj CMakeFiles/GL.dir/GL/platforms/sh4.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ranlib libGL.a
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[ 90%] Built target GL
+/usr/bin/gmake  -f CMakeFiles/GLU.dir/build.make CMakeFiles/GLU.dir/depend
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+cd /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles/GLU.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GLU.dir/build.make CMakeFiles/GLU.dir/build
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[ 95%] Building C object CMakeFiles/GLU.dir/GL/glu.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -g -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GLU.dir/GL/glu.c.obj -MF CMakeFiles/GLU.dir/GL/glu.c.obj.d -o CMakeFiles/GLU.dir/GL/glu.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/glu.c
+[100%] Linking C static library libGLU.a
+/usr/bin/cmake -P CMakeFiles/GLU.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GLU.dir/link.txt --verbose=1
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ar qc libGLU.a CMakeFiles/GLU.dir/GL/glu.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ranlib libGLU.a
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[100%] Built target GLU
+gmake[2]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/cmake -E cmake_progress_start /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles 0
+gmake[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'

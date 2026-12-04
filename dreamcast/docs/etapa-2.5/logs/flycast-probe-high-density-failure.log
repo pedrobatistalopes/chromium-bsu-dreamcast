@@ -1,0 +1,19 @@
+KallistiOS v2.2.3; standalone cdrom-probe.elf in the original high-density-only layout
+[cd-audit:1] result=0 /cd
+fs_iso9660: disc change detected
+[cd-audit:2] result=0 /cd
+[cd-probe:readdir] /cd/.
+[cd-probe:readdir] /cd/..
+[cd-probe:readdir] /cd/ABSTRACT.TXT
+[cd-probe:readdir] /cd/BIBLIOGR.TXT
+[cd-probe:readdir] /cd/COPYRIGH.TXT
+[cd-audit:3] result=0 directory entry match; positive means found
+[note] The expected "data" entry was absent from the mounted /cd root.
+[cd-audit:4] result=-2 /cd/data
+[cd-audit:5] result=-2 /cd/data
+[cd-audit:7] result=-2 /cd/data/png
+[cd-audit:8] result=-2 /cd/data/png
+[cd-audit:10] result=-2 /cd/data/png/hero.png
+[cd-audit:12] result=-2 /cd/data/doc/info.html
+[cd-audit:14] result=-1 standalone CD read probe final status
+arch: exit return code 1

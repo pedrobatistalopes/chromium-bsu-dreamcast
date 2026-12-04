@@ -1,0 +1,16 @@
+python3 /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/tools/build_disc.py
+mkdcdisc v0.0.4 - Sega Dreamcast Disc Image Generator
+Copyright (C) 2022-2026 Simulant and contributors
+
+Allow overwriting: writing over /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/chromium-bsu.gdi, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/track01.bin, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/track01.iso, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/track02.raw, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/track03.bin, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/track03.iso
+Loading main executable...        Done.
+Writing 1ST_READ.BIN...           Done.
+Building bootstrap...             Done.
+Measuring high-density area...    Done.
+Generating low-density area...    Done.
+Generating high-density area...   Done.
+Checking boot prerequisites...    Done.
+Writing disc image...             Done.
+Wrote /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi/chromium-bsu.gdi + track files in /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gdi
+Warning: --gdi-truncate ended the high-density area at LBA 46007, where a GD-ROM ends at 549150.
+This is not a standard image and may not boot.

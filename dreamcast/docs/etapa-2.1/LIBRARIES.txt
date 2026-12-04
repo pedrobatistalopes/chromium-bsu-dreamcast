@@ -1,0 +1,4 @@
+ac208bb6f30bbf0babd6d66bfc49b4361ae0ee972910f519d1867ad0f3a2676a  6275520 bytes  /home/pedro/Dreamcast/sdk/kos/addons/lib/dreamcast/libSDL2.a
+025518e62ca1c55f664e078ccc77beb65e78316fd4ee3f12b77d47b5dd333b8a  4337834 bytes  /home/pedro/Dreamcast/sdk/kos/lib/dreamcast/libkallisti.a
+0700082af97d740c6326d39ba6469bea8c4fc19ed51de7aa2a3536b2d6738b09  883414 bytes  /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/libGL.a
+2f3aba44cc0bcab32fee3a3f3651012a6fea4d7fd2a8d1dc6ad6e57524d0ee0d  8112 bytes  /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/libGLU.a

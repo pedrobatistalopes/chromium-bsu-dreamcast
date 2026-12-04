@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: explicit unsampled edge-clamp border handling.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -83,7 +84,12 @@ void GroundMetal::loadTextures()
 			break;
 	}
 	if(config->texBorder())
+#ifdef CHROMIUM_DREAMCAST
+                dcTextureBorderColor(tbc);
+#else
+
 		glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, tbc);
+#endif
 	tex[Blip] = Image::load(dataLoc("png/gndMetalBlip.png"), IMG_NOMIPMAPS, IMG_ALPHA, GL_REPEAT, GL_LINEAR, GL_LINEAR);
 }
 

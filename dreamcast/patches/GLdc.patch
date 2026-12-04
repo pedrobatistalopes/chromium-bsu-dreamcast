@@ -1,0 +1,21 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e378627..0b1cb23 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -13,6 +13,7 @@ endif()
+ # Options to control optional targets
+ option(BUILD_SAMPLES "Build example/sample programs" ON)
+ option(BUILD_TESTS   "Build test executables" ON)
++option(GLDC_FAST_MATH "Enable relaxed floating point optimizations" ON)
+ 
+ # set the default backend
+ if(PLATFORM_DREAMCAST)
+@@ -95,7 +96,7 @@ if(NOT PLATFORM_DREAMCAST)
+ else()
+     if("${CMAKE_BUILD_TYPE}" STREQUAL Debug)
+         target_compile_options(GL PRIVATE -Wall -Wextra)
+-    elseif("${CMAKE_BUILD_TYPE}" MATCHES Release|RelWithDebInfo)
++    elseif(GLDC_FAST_MATH AND "${CMAKE_BUILD_TYPE}" MATCHES Release|RelWithDebInfo)
+         target_compile_options(GL PRIVATE -ffast-math)
+     endif()
+ endif()

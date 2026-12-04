@@ -1,0 +1,7 @@
+textGeometryBSU.cpp: original vertex/normal arrays byte-identical
+textGeometryChromium.cpp: original vertex/normal arrays byte-identical
+MainSDL.cpp: delay, FPS calculation, 50 FPS autoSpeed and event polling region byte-identical
+All original glBlendFunc statements unchanged
+All 92 original data files retain the phase-1 SHA-256
+ScreenItemAdd, MainGL, TextFTGL, AudioOpenAL and MainSDL_Event unchanged
+Installed libSDL2.a and libkallisti.a retain the phase-2.1 SHA-256

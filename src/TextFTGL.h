@@ -1,5 +1,6 @@
 /*
  * Copyright 2009 Paul Wise
+ * Dreamcast adaptation 2026-11-11: FreeType textured glyph backend.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -12,7 +13,19 @@
 #include <chromium-bsu-config.h>
 #endif
 
-#ifdef TEXT_FTGL
+#ifdef TEXT_DREAMCAST
+#include "Text.h"
+namespace dc { class Font; }
+class TextFTGL:public Text {
+    dc::Font* font;
+public:
+    TextFTGL();
+    ~TextFTGL() override;
+    void Render(const char*,int=-1) override;
+    float Advance(const char*,int=-1) override;
+    float LineHeight(const char* = " ",int=-1) override;
+};
+#elif defined(TEXT_FTGL)
 
 #include <FTGL/ftgl.h>
 

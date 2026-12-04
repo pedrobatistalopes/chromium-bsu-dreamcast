@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: retain original main behind native KOS entry.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -50,9 +51,20 @@
 
 #include "EnemyAircraft.h"
 
+#ifdef CHROMIUM_DREAMCAST
+#include "BootMarker.h"
+#endif
+
 //----------------------------------------------------------
+#ifdef CHROMIUM_DREAMCAST
+int chromiumOriginalMain(int argc, char **argv)
+#else
 int main(int argc, char **argv)
+#endif
 {
+	#ifdef CHROMIUM_DREAMCAST
+	dc::bootMarker(3, "original Chromium main entered");
+	#endif
 	int i;
 	int	tmp;
 	int	vm = 2;
@@ -146,6 +158,9 @@ int main(int argc, char **argv)
 	srand(time(NULL));
 
 	game->generateRandom();
+	#ifdef CHROMIUM_DREAMCAST
+	dc::bootMarker(4, "original core systems initialized; before MainSDL/GLdc", false);
+	#endif
 
 #ifdef USE_SDL
 	game->toolkit = new MainSDL(argc, argv);

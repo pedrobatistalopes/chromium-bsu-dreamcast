@@ -1,0 +1,16 @@
+mkdcdisc v0.0.4 - Sega Dreamcast Disc Image Generator
+Copyright (C) 2022-2026 Simulant and contributors
+
+Allow overwriting: writing over /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final/chromium-bsu.gdi, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final/track01.bin, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final/track02.raw, /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final/track03.bin
+Loading main executable...        Done.
+Writing 1ST_READ.BIN...           Done.
+Gathering input files...          Done.
+Building bootstrap...             Done.
+Measuring high-density area...    Done.
+Generating low-density area...    Done.
+Generating high-density area...   Done.
+Checking boot prerequisites...    Done.
+Writing disc image...             Done.
+Wrote /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final/chromium-bsu.gdi + track files in /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/boot-diagnostic/chromium-marker-final
+Warning: --gdi-truncate ended the high-density area at LBA 47133, where a GD-ROM ends at 549150.
+This is not a standard image and may not boot.

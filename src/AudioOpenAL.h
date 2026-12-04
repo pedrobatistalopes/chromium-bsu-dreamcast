@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: documented provisional silent backend.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -12,7 +13,11 @@
 #include <chromium-bsu-config.h>
 #endif
 
-#ifdef AUDIO_OPENAL
+#ifdef AUDIO_DREAMCAST
+#include "DreamcastAudio.h"
+#elif defined(AUDIO_DREAMCAST_SILENT)
+#include "SilentAudio.h"
+#elif defined(AUDIO_OPENAL)
 
 #include "Audio.h"
 

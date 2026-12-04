@@ -1,0 +1,32 @@
+00:00:000 sdl/sdl.cpp:816 N[COMMON]: Saved window position is not on any connected display, resetting to primary display
+00:00:238 sdl/sdl.cpp:899 N[RENDERER]: Monitor refresh rate: 240 Hz (1920 x 1080)
+00:00:297 ui/gui.cpp:245 N[RENDERER]: Screen DPI is 96, size 640 x 480. Scaling by 1.00
+00:00:366 rend/gles/gles.cpp:606 N[RENDERER]: OpenGL version 4.3
+00:00:366 rend/gles/gles.cpp:607 N[RENDERER]: Vendor 'NVIDIA Corporation' Renderer 'NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2' Version '4.3.0 NVIDIA 610.88'
+00:00:392 rend/gles/gles.cpp:618 N[RENDERER]: glBlitFramebuffer test successful
+00:00:449 hw/mem/addrspace.cpp:425 N[VMEM]: Info: nvmem is enabled
+00:00:459 hw/mem/addrspace.cpp:457 N[VMEM]: BASE 00007ff4ac710000 RAM(16 MB) 00007ff4b8710000 VRAM64(8 MB) 00007ff4b0710000 ARAM(2 MB) 00007ff4cc710000
+00:00:477 hw/mem/addrspace.cpp:425 N[VMEM]: Info: nvmem is enabled
+00:00:487 hw/mem/addrspace.cpp:457 N[VMEM]: BASE 00007ff4ac710000 RAM(16 MB) 00007ff4b8710000 VRAM64(8 MB) 00007ff4b0710000 ARAM(2 MB) 00007ff4cc710000
+00:00:538 emulator.cpp:60 N[BOOT]: Game ID is [IND-157041]
+00:00:574 emulator.cpp:617 N[BOOT]: Did not load BIOS, using reios
+00:00:625 emulator.cpp:60 N[BOOT]: Game ID is [IND-157041]
+00:00:807 reios/reios.cpp:639 N[REIOS]: -----------------
+00:00:808 reios/reios.cpp:640 N[REIOS]: REIOS: Booting up
+00:00:808 reios/reios.cpp:641 N[REIOS]: -----------------
+00:00:000 sdl/sdl.cpp:816 N[COMMON]: Saved window position is not on any connected display, resetting to primary display
+00:00:186 sdl/sdl.cpp:899 N[RENDERER]: Monitor refresh rate: 240 Hz (1920 x 1080)
+00:00:251 ui/gui.cpp:245 N[RENDERER]: Screen DPI is 96, size 640 x 480. Scaling by 1.00
+00:00:325 rend/gles/gles.cpp:606 N[RENDERER]: OpenGL version 4.3
+00:00:325 rend/gles/gles.cpp:607 N[RENDERER]: Vendor 'NVIDIA Corporation' Renderer 'NVIDIA GeForce RTX 4060 Ti/PCIe/SSE2' Version '4.3.0 NVIDIA 610.88'
+00:00:332 rend/gles/gles.cpp:618 N[RENDERER]: glBlitFramebuffer test successful
+00:00:336 hw/mem/addrspace.cpp:425 N[VMEM]: Info: nvmem is enabled
+00:00:345 hw/mem/addrspace.cpp:457 N[VMEM]: BASE 00007ff4a80f0000 RAM(16 MB) 00007ff4b40f0000 VRAM64(8 MB) 00007ff4ac0f0000 ARAM(2 MB) 00007ff4c80f0000
+00:00:363 hw/mem/addrspace.cpp:425 N[VMEM]: Info: nvmem is enabled
+00:00:373 hw/mem/addrspace.cpp:457 N[VMEM]: BASE 00007ff4a80f0000 RAM(16 MB) 00007ff4b40f0000 VRAM64(8 MB) 00007ff4ac0f0000 ARAM(2 MB) 00007ff4c80f0000
+00:00:416 emulator.cpp:60 N[BOOT]: Game ID is [IND-173970]
+00:00:455 emulator.cpp:617 N[BOOT]: Did not load BIOS, using reios
+00:00:492 emulator.cpp:60 N[BOOT]: Game ID is [IND-173970]
+00:00:674 reios/reios.cpp:639 N[REIOS]: -----------------
+00:00:675 reios/reios.cpp:640 N[REIOS]: REIOS: Booting up
+00:00:675 reios/reios.cpp:641 N[REIOS]: -----------------

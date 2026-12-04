@@ -1,0 +1,1 @@
+PASS: original 92 data files SHA-256; installed libSDL2.a/libkallisti.a SHA-256; ScreenItemAdd and gameplay entities unchanged; MainGL draw/update bodies unchanged; loadLevel4 retained in ELF without changing selector.

@@ -1,0 +1,28 @@
+{
+  "GLdc": {
+    "url": "https://gitlab.com/simulant/GLdc.git",
+    "commit": "d32a07cff0ce2954c8981b3e5092039e6e3b9776",
+    "directory": "vendor/GLdc",
+    "license": "BSD-2-Clause",
+    "patch": "patches/GLdc.patch"
+  },
+  "lodepng": {
+    "url": "https://github.com/lvandeve/lodepng.git",
+    "commit": "7b2893e35891c0c85bee5595caafaf3c2044b409",
+    "directory": "vendor/lodepng",
+    "license": "Zlib"
+  },
+  "freetype": {
+    "url": "https://github.com/freetype/freetype.git",
+    "commit": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+    "directory": "vendor/freetype",
+    "license": "FTL or GPLv2"
+  },
+  "SDL2": {
+    "url": "https://github.com/Dreamcast-Projects/SDL2.git",
+    "commit": "ba6fd40d05ac2b327c71aa96596c9fc631833a65",
+    "directory": "vendor/SDL2",
+    "license": "Zlib",
+    "patch": "patches/SDL2.patch"
+  }
+}

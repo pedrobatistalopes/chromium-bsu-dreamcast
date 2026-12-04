@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: isolated silent state, no audio API mocks.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -10,7 +11,26 @@
 #include <chromium-bsu-config.h>
 #endif
 
-#ifdef AUDIO_OPENAL
+#ifdef AUDIO_DREAMCAST_SILENT
+#include "AudioOpenAL.h"
+#include "Config.h"
+#include "Global.h"
+#include <algorithm>
+#include <cstdio>
+AudioOpenAL::AudioOpenAL():Audio(){
+    state.musicVolume=Config::instance()->volMusic();state.soundVolume=Config::instance()->volSound();
+    std::puts("[audio] PROVISIONAL SILENT backend: no AICA/OpenAL output; logical state retained");
+}
+AudioOpenAL::~AudioOpenAL(){std::printf("[audio] pending=%u, music index=%d, mode=%d\n",unsigned(state.pending.size()),state.index,state.mode);}
+void AudioOpenAL::update(){state.update();}
+void AudioOpenAL::playSound(SoundType t,float* p,int age){if(Config::instance()->audioEnabled())state.play(t,p,age);}
+void AudioOpenAL::stopMusic(){state.playing=false;state.paused=false;}
+void AudioOpenAL::pauseGameMusic(bool status){state.paused=status;}
+void AudioOpenAL::setMusicMode(SoundType mode){state.mode=mode;state.playing=true;state.paused=(mode==MusicGame && Global::getInstance()->game_pause);}
+void AudioOpenAL::setMusicVolume(float v){state.musicVolume=std::max(0.0f,std::min(v,1.0f));}
+void AudioOpenAL::setSoundVolume(float v){state.soundVolume=std::max(0.0f,std::min(v,1.0f));}
+void AudioOpenAL::setMusicIndex(int i){Audio::setMusicIndex(i);state.index=musicIndex;}
+#elif defined(AUDIO_OPENAL)
 
 #include "gettext.h"
 

@@ -1,0 +1,12 @@
+cmake -S /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/freetype -B /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype -DCMAKE_TOOLCHAIN_FILE=/home/pedro/Dreamcast/sdk/kos/utils/cmake/kallistios.toolchain.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DFT_DISABLE_ZLIB=ON -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_BROTLI=ON -DCMAKE_INSTALL_PREFIX=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype
+cmake --build /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype --parallel 2
+gmake[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[2]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+[100%] Built target freetype
+gmake[2]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'

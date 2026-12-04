@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2000 Mark B. Allan. All rights reserved.
+ * Dreamcast adaptation 2026-11-11: retain existing texture aliases for shared ownership.
  *
  * "Chromium B.S.U." is free software; you can redistribute
  * it and/or use it and/or modify it under the terms of the
@@ -112,10 +113,22 @@ void	PowerUps::loadTextures()
 	pwrTex			= Image::load(dataLoc("png/powerUpTex.png"), IMG_NOMIPMAPS, IMG_BLEND3, GL_CLAMP, GL_LINEAR, GL_LINEAR);
 	tex[Shields]	= Image::load(dataLoc("png/powerUpShield.png"));
 	tex[SuperShields] = tex[Shields];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[SuperShields]);
+#endif
 	tex[Repair]		= tex[Shields];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[Repair]);
+#endif
 	tex[HeroAmmo00]	= Image::load(dataLoc("png/powerUpAmmo.png"));
 	tex[HeroAmmo01]	= tex[HeroAmmo00];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[HeroAmmo01]);
+#endif
 	tex[HeroAmmo02]	= tex[HeroAmmo00];
+#ifdef CHROMIUM_DREAMCAST
+    dcRetainTexture(tex[HeroAmmo02]);
+#endif
 }
 
 //----------------------------------------------------------

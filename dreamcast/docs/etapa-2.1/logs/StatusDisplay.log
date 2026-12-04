@@ -1,0 +1,26 @@
+make[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu'
+/opt/toolchains/dc/sh-elf/bin/sh-elf-g++  -O2 -fomit-frame-pointer -fno-builtin -m4-single -ml -mfsrra -mfsca -ffunction-sections -fdata-sections -matomic-model=soft-imask -ftls-model=local-exec -D__DREAMCAST__  -isystem /home/pedro/Dreamcast/sdk/kos/include -isystem /home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include -isystem /home/pedro/Dreamcast/sdk/kos/addons/include/ -isystem /home/pedro/Dreamcast/sdk/kos/../kos-ports/include -D_arch_dreamcast -D_arch_sub_pristine -Wall -g   -std=gnu++11 -fexceptions -frtti -DHAVE_CONFIG_H -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/src -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -I/home/pedro/Dreamcast/sdk/kos/addons/include/SDL2 -MMD -MP -c /home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp -o /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/StatusDisplay.o
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.h:23,
+                 from /home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp:15:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/HeroAircraft.h: In member function ‘void HeroAircraft::nextItem()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/HeroAircraft.h:46:67: warning: operation on ‘((HeroAircraft*)this)->HeroAircraft::currentItemIndex’ may be undefined [-Wsequence-point]
+   46 |         void    nextItem() { useItemArmed = 0.0; currentItemIndex = ++currentItemIndex%NUM_HERO_ITEMS; }
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp: In member function ‘void StatusDisplay::drawGL(HeroAircraft*)’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp:543:65: error: ‘GL_TEXTURE_BORDER_COLOR’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV_COLOR’?
+  543 |                                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrWarn );
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                 GL_TEXTURE_ENV_COLOR
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp:543:33: error: ‘glTexParameterfv’ was not declared in this scope; did you mean ‘glTexParameterf’?
+  543 |                                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrWarn );
+      |                                 ^~~~~~~~~~~~~~~~
+      |                                 glTexParameterf
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp:549:65: error: ‘GL_TEXTURE_BORDER_COLOR’ was not declared in this scope; did you mean ‘GL_TEXTURE_ENV_COLOR’?
+  549 |                                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrZero );
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                 GL_TEXTURE_ENV_COLOR
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/StatusDisplay.cpp:549:33: error: ‘glTexParameterfv’ was not declared in this scope; did you mean ‘glTexParameterf’?
+  549 |                                 glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, statClrZero );
+      |                                 ^~~~~~~~~~~~~~~~
+      |                                 glTexParameterf
+make[1]: *** [/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/Makefile:26: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/StatusDisplay.o] Error 1
+make[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu'

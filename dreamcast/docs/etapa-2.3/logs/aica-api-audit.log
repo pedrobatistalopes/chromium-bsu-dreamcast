@@ -1,0 +1,4 @@
+/home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include/dc/sound/stream.h:243:snd_stream_hnd_t snd_stream_alloc(snd_stream_callback_t cb, int bufsize);
+/home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include/dc/sound/sfxmgr.h:89:sfxhnd_t snd_sfx_load(const char *fn);
+/home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include/dc/sound/sfxmgr.h:196:int snd_sfx_play(sfxhnd_t idx, int vol, int pan);
+/home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include/dc/sound/sfxmgr.h:200:    This function works similar to snd_sfx_play(), but allows you to specify the

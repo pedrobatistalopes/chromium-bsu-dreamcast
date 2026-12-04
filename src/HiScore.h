@@ -35,6 +35,10 @@ public:
 	const char	*getOldFileName();
 	bool		readFile();
 	bool		saveFile();
+#ifdef CHROMIUM_DREAMCAST
+    float lastScore() const { return lastRunScore; }
+    unsigned lastSkill() const { return lastRunSkill; }
+#endif
 	int			set(int skill, float score);
 	int			check(int skill, float score);
 	void		print(int skill);
@@ -45,6 +49,10 @@ private:
 private:
 	static HiScore	*instance;
 
+#ifdef CHROMIUM_DREAMCAST
+    float lastRunScore = 0;
+    unsigned lastRunSkill = 0;
+#endif
 	double	hiScore[10][HI_SCORE_HIST];
 	char	hiScoreName[10][HI_SCORE_HIST][100];
 	time_t	hiScoreDate[10][HI_SCORE_HIST];

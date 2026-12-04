@@ -1,0 +1,14 @@
+{
+  "chromium-bsu-gdi-vmu.zip": {
+    "bytes": 3191736,
+    "sha256": "cffb4bc30a17d17b02dda78b48fe9e2f3253264ec3f04419c1a1a7188cb33634"
+  },
+  "chromium-bsu.elf": {
+    "bytes": 11260716,
+    "sha256": "a49791c2116b97c6bfd1f61f786fbc9a981c6b56c3f8d2210a799d3bb0676617"
+  },
+  "VmuArt.h": {
+    "bytes": 4728,
+    "sha256": "f0b49231994785ce58ab3a8660cb21a894d8aa94995504b4718f91350815304f"
+  }
+}

@@ -1,0 +1,159 @@
+make[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu'
+/opt/toolchains/dc/sh-elf/bin/sh-elf-g++  -O2 -fomit-frame-pointer -fno-builtin -m4-single -ml -mfsrra -mfsca -ffunction-sections -fdata-sections -matomic-model=soft-imask -ftls-model=local-exec -D__DREAMCAST__  -isystem /home/pedro/Dreamcast/sdk/kos/include -isystem /home/pedro/Dreamcast/sdk/kos/kernel/arch/dreamcast/include -isystem /home/pedro/Dreamcast/sdk/kos/addons/include/ -isystem /home/pedro/Dreamcast/sdk/kos/../kos-ports/include -D_arch_dreamcast -D_arch_sub_pristine -Wall -g   -std=gnu++11 -fexceptions -frtti -DHAVE_CONFIG_H -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/src -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/platform -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/lodepng -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix/include/SDL2 -MMD -MP -c /home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp -o /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/obj/MainSDL_Event.o
+In file included from /home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:27:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/HeroAircraft.h: In member function ‘void HeroAircraft::nextItem()’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/HeroAircraft.h:46:67: warning: operation on ‘((HeroAircraft*)this)->HeroAircraft::currentItemIndex’ may be undefined [-Wsequence-point]
+   46 |         void    nextItem() { useItemArmed = 0.0; currentItemIndex = ++currentItemIndex%NUM_HERO_ITEMS; }
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp: In member function ‘void MainSDL::saveEvent(SDL_Event*)’:
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:165:70: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  165 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "W",
+      |                                                                    ~~^
+      |                                                                      |
+      |                                                                      int
+      |                                                                    %5ld
+  166 |                                         evW->type, evW->windowID, evW->event, evW->data1, evW->data2, 0);
+      |                                         ~~~~~~~~~                     
+      |                                              |
+      |                                              Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:165:74: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  165 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "W",
+      |                                                                        ~~^
+      |                                                                          |
+      |                                                                          int
+      |                                                                        %5ld
+  166 |                                         evW->type, evW->windowID, evW->event, evW->data1, evW->data2, 0);
+      |                                                    ~~~~~~~~~~~~~          
+      |                                                         |
+      |                                                         Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:165:82: warning: format ‘%d’ expects argument of type ‘int’, but argument 8 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  165 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "W",
+      |                                                                                ~~^
+      |                                                                                  |
+      |                                                                                  int
+      |                                                                                %5ld
+  166 |                                         evW->type, evW->windowID, evW->event, evW->data1, evW->data2, 0);
+      |                                                                               ~~~~~~~~~~
+      |                                                                                    |
+      |                                                                                    Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:165:86: warning: format ‘%d’ expects argument of type ‘int’, but argument 9 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  165 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "W",
+      |                                                                                    ~~^
+      |                                                                                      |
+      |                                                                                      int
+      |                                                                                    %5ld
+  166 |                                         evW->type, evW->windowID, evW->event, evW->data1, evW->data2, 0);
+      |                                                                                           ~~~~~~~~~~
+      |                                                                                                |
+      |                                                                                                Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:171:70: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  171 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d\n", game->gameFrame, "K",
+      |                                                                    ~~^
+      |                                                                      |
+      |                                                                      int
+      |                                                                    %5ld
+  172 |                                         evK->type, evK->state,
+      |                                         ~~~~~~~~~                     
+      |                                              |
+      |                                              Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:171:82: warning: format ‘%d’ expects argument of type ‘int’, but argument 8 has type ‘SDL_Keycode’ {aka ‘long int’} [-Wformat=]
+  171 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d\n", game->gameFrame, "K",
+      |                                                                                ~~^
+      |                                                                                  |
+      |                                                                                  int
+      |                                                                                %5ld
+  172 |                                         evK->type, evK->state,
+  173 |                                         evK->keysym.scancode, evK->keysym.sym, evK->keysym.mod);
+      |                                                               ~~~~~~~~~~~~~~~     
+      |                                                                           |
+      |                                                                           SDL_Keycode {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:70: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                    ~~^
+      |                                                                      |
+      |                                                                      int
+      |                                                                    %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                         ~~~~~~~~~                     
+      |                                              |
+      |                                              Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:74: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                        ~~^
+      |                                                                          |
+      |                                                                          int
+      |                                                                        %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                                    ~~~~~~~~~~             
+      |                                                         |
+      |                                                         Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:78: warning: format ‘%d’ expects argument of type ‘int’, but argument 7 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                            ~~^
+      |                                                                              |
+      |                                                                              int
+      |                                                                            %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                                                ~~~~~~         
+      |                                                                     |
+      |                                                                     Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:82: warning: format ‘%d’ expects argument of type ‘int’, but argument 8 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                                ~~^
+      |                                                                                  |
+      |                                                                                  int
+      |                                                                                %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                                                        ~~~~~~     
+      |                                                                             |
+      |                                                                             Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:86: warning: format ‘%d’ expects argument of type ‘int’, but argument 9 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                                    ~~^
+      |                                                                                      |
+      |                                                                                      int
+      |                                                                                    %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                                                                ~~~~~~~~~
+      |                                                                                     |
+      |                                                                                     Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:191:90: warning: format ‘%d’ expects argument of type ‘int’, but argument 10 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  191 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "M",
+      |                                                                                        ~~^
+      |                                                                                          |
+      |                                                                                          int
+      |                                                                                        %5ld
+  192 |                                         evM->type, evM->state, evM->x, evM->y, evM->xrel, evM->yrel);
+      |                                                                                           ~~~~~~~~~
+      |                                                                                                |
+      |                                                                                                Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:197:70: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘Uint32’ {aka ‘long unsigned int’} [-Wformat=]
+  197 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "B",
+      |                                                                    ~~^
+      |                                                                      |
+      |                                                                      int
+      |                                                                    %5ld
+  198 |                                         evB->type, evB->button, evB->state, evB->x, evB->y, 0);
+      |                                         ~~~~~~~~~                     
+      |                                              |
+      |                                              Uint32 {aka long unsigned int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:197:82: warning: format ‘%d’ expects argument of type ‘int’, but argument 8 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  197 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "B",
+      |                                                                                ~~^
+      |                                                                                  |
+      |                                                                                  int
+      |                                                                                %5ld
+  198 |                                         evB->type, evB->button, evB->state, evB->x, evB->y, 0);
+      |                                                                             ~~~~~~
+      |                                                                                  |
+      |                                                                                  Sint32 {aka long int}
+/home/pedro/Dreamcast/projetos/chromium-bsu/src/MainSDL_Event.cpp:197:86: warning: format ‘%d’ expects argument of type ‘int’, but argument 9 has type ‘Sint32’ {aka ‘long int’} [-Wformat=]
+  197 |                                 fprintf(game->eventFile, "%9d :%s: %5d %5d %5d %5d %5d %5d\n", game->gameFrame, "B",
+      |                                                                                    ~~^
+      |                                                                                      |
+      |                                                                                      int
+      |                                                                                    %5ld
+  198 |                                         evB->type, evB->button, evB->state, evB->x, evB->y, 0);
+      |                                                                                     ~~~~~~
+      |                                                                                          |
+      |                                                                                          Sint32 {aka long int}
+make[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu'

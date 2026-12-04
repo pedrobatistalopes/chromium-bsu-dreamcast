@@ -1,0 +1,52 @@
+KallistiOS v2.2.3; sh-elf-gcc 13.2.0
+[boot-marker:11] KOS startup completed; earliest application constructor
+[boot-marker:1] KOS native main entered
+[cd-audit:20] result=0 /cd
+fs_iso9660: disc change detected
+[cd-audit:21] result=0 /cd
+[cd-audit:readdir] /cd/data
+[cd-audit:22] result=1 expected name returned by readdir
+[cd-audit:stat] /cd/data size=-1 mode=40555
+[cd-audit:23] result=0 /cd/data
+[cd-audit:24] result=0 /cd/data
+[cd-audit:readdir] /cd/data/png
+[cd-audit:25] result=1 expected name returned by readdir
+[cd-audit:stat] /cd/data/png size=-1 mode=40555
+[cd-audit:26] result=0 /cd/data/png
+[cd-audit:27] result=0 /cd/data/png
+[cd-audit:readdir] /cd/data/png/hero.png
+[cd-audit:28] result=1 expected name returned by readdir
+[cd-audit:29] result=0 /cd/data/png/hero.png
+[cd-audit:30] result=32 bytes read; PNG signature checked
+[cd-audit:31] result=0 /cd/data/png/hero.png
+[cd-audit:32] result=32 bytes read; PNG signature checked
+[cd-audit:33] result=0 /cd/data/png/HERO.PNG
+[cd-audit:34] result=32 bytes read; PNG signature checked
+[cd-audit:35] result=-2 /cd/data/png/HERO.PNG;1 (optional ISO version alias)
+[cd-audit:37] result=0 /cd/data/doc/info.html
+[cd-audit:38] result=32 bytes read; PNG signature checked
+[note] The emitted diagnostic label is generic/misleading for info.html; the test verified a positive 32-byte read, not a PNG signature.
+[boot-marker:13] required resources read from ISO9660
+[memory:startup] allocated=102464 free_in_arena=2056 top_releasable=1712
+[boot-marker:2] KOS startup and required asset check passed
+[boot-marker:3] original Chromium main entered
+Generating random sequences
+[boot-marker:4] original core systems initialized; before MainSDL/GLdc
+[boot-marker:5] SDL timer and events initialized
+SDL initialized.
+vid_set_mode: 640x480IL NTSC with 1 framebuffers.
+[boot-marker:6] KOS video mode selected; entering GLdc initialization
+Welcome to GLdc! Git revision: 0.9.16.1
+[boot-marker:7] GLdc initialized
+[boot-marker:8] MainGL GL initialization completed
+[text] FreeType 2.13.3, DejaVuSans-Bold 24px, UTF-8
+[audio] PROVISIONAL SILENT backend: no AICA/OpenAL output; logical state retained
+[boot-marker:9] original game entities and resources constructed
+[memory:resources-loaded] allocated=1059184 free_in_arena=16088 top_releasable=16088 vram_available=65480
+[boot-marker:10] native main loop entered
+[loop] fixed 20000 us steps; absolute deadlines; no discarded simulation steps
+[maple] controller connected
+[timing] simulation backlog=3304581 us (not skipped)
+ATTENTION: Using 'thin' text to improve framerate...
+MenuGL::createLists
+EnemyAircraft... (repeated positions/enemy-count diagnostics continue)

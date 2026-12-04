@@ -1,0 +1,12 @@
+ M examples/dreamcast/hello/hello.c
+?? addons/include/SDL2/
+?? addons/lib/dreamcast/cmake/
+?? addons/lib/dreamcast/pkgconfig/
+?? addons/share/
+?? environ.sh.bak
+?? examples/dreamcast/hello/1ST_READ.BIN
+?? examples/dreamcast/hello/hello.cdi
+?? examples/dreamcast/hello/hello_anterior.cdi
+?? examples/dreamcast/hello/hello_original.c
+?? examples/dreamcast/hello/hello_teste.gdi
+?? examples/dreamcast/hello/track02.raw

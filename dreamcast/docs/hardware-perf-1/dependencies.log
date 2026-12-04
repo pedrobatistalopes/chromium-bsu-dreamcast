@@ -1,0 +1,103 @@
+cmake -S /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/freetype -B /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype -DCMAKE_TOOLCHAIN_FILE=/home/pedro/Dreamcast/sdk/kos/utils/cmake/kallistios.toolchain.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DFT_DISABLE_ZLIB=ON -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_HARFBUZZ=ON -DFT_DISABLE_BROTLI=ON -DCMAKE_INSTALL_PREFIX=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype
+cmake --build /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype --parallel 2
+gmake[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[2]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+[100%] Built target freetype
+gmake[2]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+gmake[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/freetype'
+cmake -S /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc -B /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc -DCMAKE_TOOLCHAIN_FILE=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/toolchains/Dreamcast.cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DGLDC_FAST_MATH=OFF -DCMAKE_C_FLAGS=-fno-strict-aliasing -DBUILD_SAMPLES=OFF -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/prefix
+
+Compiling using backend: kospvr
+
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc
+cmake --build /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc --parallel 2
+gmake[1]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/cmake -S/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc -B/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[2]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GL.dir/build.make CMakeFiles/GL.dir/depend
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+cd /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles/GL.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GL.dir/build.make CMakeFiles/GL.dir/build
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[  4%] Building C object CMakeFiles/GL.dir/containers/named_array.c.obj
+[  9%] Building C object CMakeFiles/GL.dir/containers/aligned_vector.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/containers/named_array.c.obj -MF CMakeFiles/GL.dir/containers/named_array.c.obj.d -o CMakeFiles/GL.dir/containers/named_array.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/named_array.c
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/containers/aligned_vector.c.obj -MF CMakeFiles/GL.dir/containers/aligned_vector.c.obj.d -o CMakeFiles/GL.dir/containers/aligned_vector.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/aligned_vector.c
+[ 13%] Building C object CMakeFiles/GL.dir/containers/stack.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/containers/stack.c.obj -MF CMakeFiles/GL.dir/containers/stack.c.obj.d -o CMakeFiles/GL.dir/containers/stack.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/containers/stack.c
+[ 22%] Building C object CMakeFiles/GL.dir/GL/draw.c.obj
+[ 22%] Building C object CMakeFiles/GL.dir/GL/attributes.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/attributes.c.obj -MF CMakeFiles/GL.dir/GL/attributes.c.obj.d -o CMakeFiles/GL.dir/GL/attributes.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/attributes.c
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/draw.c.obj -MF CMakeFiles/GL.dir/GL/draw.c.obj.d -o CMakeFiles/GL.dir/GL/draw.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:437:21: warning: ‘F4ZERO’ defined but not used [-Wunused-const-variable=]
+  437 | static const Float4 F4ZERO = {0.0f, 0.0f, 0.0f, 0.0f};
+      |                     ^~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:436:21: warning: ‘F2ZERO’ defined but not used [-Wunused-const-variable=]
+  436 | static const Float2 F2ZERO = {0.0f, 0.0f};
+      |                     ^~~~~~
+/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/draw.c:435:21: warning: ‘F3Z’ defined but not used [-Wunused-const-variable=]
+  435 | static const Float3 F3Z = {0.0f, 0.0f, 1.0f};
+      |                     ^~~
+[ 27%] Building C object CMakeFiles/GL.dir/GL/error.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/error.c.obj -MF CMakeFiles/GL.dir/GL/error.c.obj.d -o CMakeFiles/GL.dir/GL/error.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/error.c
+[ 31%] Building C object CMakeFiles/GL.dir/GL/flush.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/flush.c.obj -MF CMakeFiles/GL.dir/GL/flush.c.obj.d -o CMakeFiles/GL.dir/GL/flush.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/flush.c
+[ 36%] Building C object CMakeFiles/GL.dir/GL/fog.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/fog.c.obj -MF CMakeFiles/GL.dir/GL/fog.c.obj.d -o CMakeFiles/GL.dir/GL/fog.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/fog.c
+[ 40%] Building C object CMakeFiles/GL.dir/GL/immediate.c.obj
+[ 45%] Building C object CMakeFiles/GL.dir/GL/framebuffer.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/immediate.c.obj -MF CMakeFiles/GL.dir/GL/immediate.c.obj.d -o CMakeFiles/GL.dir/GL/immediate.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/immediate.c
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/framebuffer.c.obj -MF CMakeFiles/GL.dir/GL/framebuffer.c.obj.d -o CMakeFiles/GL.dir/GL/framebuffer.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/framebuffer.c
+[ 50%] Building C object CMakeFiles/GL.dir/GL/lighting.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/lighting.c.obj -MF CMakeFiles/GL.dir/GL/lighting.c.obj.d -o CMakeFiles/GL.dir/GL/lighting.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/lighting.c
+[ 54%] Building C object CMakeFiles/GL.dir/GL/matrix.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/matrix.c.obj -MF CMakeFiles/GL.dir/GL/matrix.c.obj.d -o CMakeFiles/GL.dir/GL/matrix.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/matrix.c
+[ 59%] Building C object CMakeFiles/GL.dir/GL/state.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/state.c.obj -MF CMakeFiles/GL.dir/GL/state.c.obj.d -o CMakeFiles/GL.dir/GL/state.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/state.c
+[ 63%] Building C object CMakeFiles/GL.dir/GL/texture.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/texture.c.obj -MF CMakeFiles/GL.dir/GL/texture.c.obj.d -o CMakeFiles/GL.dir/GL/texture.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/texture.c
+[ 68%] Building C object CMakeFiles/GL.dir/GL/tnl_effects.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/tnl_effects.c.obj -MF CMakeFiles/GL.dir/GL/tnl_effects.c.obj.d -o CMakeFiles/GL.dir/GL/tnl_effects.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/tnl_effects.c
+[ 72%] Building C object CMakeFiles/GL.dir/GL/util.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/util.c.obj -MF CMakeFiles/GL.dir/GL/util.c.obj.d -o CMakeFiles/GL.dir/GL/util.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/util.c
+[ 77%] Building C object CMakeFiles/GL.dir/GL/alloc/alloc.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/alloc/alloc.c.obj -MF CMakeFiles/GL.dir/GL/alloc/alloc.c.obj.d -o CMakeFiles/GL.dir/GL/alloc/alloc.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/alloc/alloc.c
+[ 86%] Building C object CMakeFiles/GL.dir/GL/platforms/sh4.c.obj
+[ 86%] Building C object CMakeFiles/GL.dir/version.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/version.c.obj -MF CMakeFiles/GL.dir/version.c.obj.d -o CMakeFiles/GL.dir/version.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/version.c
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DBACKEND_KOSPVR -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -std=gnu99 -flto=auto -fno-fat-lto-objects -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GL.dir/GL/platforms/sh4.c.obj -MF CMakeFiles/GL.dir/GL/platforms/sh4.c.obj.d -o CMakeFiles/GL.dir/GL/platforms/sh4.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/platforms/sh4.c
+[ 90%] Linking C static library libGL.a
+/usr/bin/cmake -P CMakeFiles/GL.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GL.dir/link.txt --verbose=1
+"/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ar" cr libGL.a CMakeFiles/GL.dir/containers/aligned_vector.c.obj CMakeFiles/GL.dir/containers/named_array.c.obj CMakeFiles/GL.dir/containers/stack.c.obj CMakeFiles/GL.dir/GL/attributes.c.obj CMakeFiles/GL.dir/GL/draw.c.obj CMakeFiles/GL.dir/GL/error.c.obj CMakeFiles/GL.dir/GL/flush.c.obj CMakeFiles/GL.dir/GL/fog.c.obj CMakeFiles/GL.dir/GL/framebuffer.c.obj CMakeFiles/GL.dir/GL/immediate.c.obj CMakeFiles/GL.dir/GL/lighting.c.obj CMakeFiles/GL.dir/GL/matrix.c.obj CMakeFiles/GL.dir/GL/state.c.obj CMakeFiles/GL.dir/GL/texture.c.obj CMakeFiles/GL.dir/GL/tnl_effects.c.obj CMakeFiles/GL.dir/GL/util.c.obj CMakeFiles/GL.dir/GL/alloc/alloc.c.obj CMakeFiles/GL.dir/version.c.obj CMakeFiles/GL.dir/GL/platforms/sh4.c.obj
+"/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ranlib" libGL.a
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[ 90%] Built target GL
+/usr/bin/gmake  -f CMakeFiles/GLU.dir/build.make CMakeFiles/GLU.dir/depend
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+cd /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles/GLU.dir/DependInfo.cmake "--color="
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/gmake  -f CMakeFiles/GLU.dir/build.make CMakeFiles/GLU.dir/build
+gmake[3]: Entering directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[ 95%] Building C object CMakeFiles/GLU.dir/GL/glu.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-cc --sysroot=/home/pedro/Dreamcast/sdk/kos-ports -DNDEBUG -D__DREAMCAST__ -I/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/include -fno-strict-aliasing -O2 -g -DNDEBUG -DFRAME_POINTERS -fno-omit-frame-pointer -MD -MT CMakeFiles/GLU.dir/GL/glu.c.obj -MF CMakeFiles/GLU.dir/GL/glu.c.obj.d -o CMakeFiles/GLU.dir/GL/glu.c.obj -c /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/vendor/GLdc/GL/glu.c
+[100%] Linking C static library libGLU.a
+/usr/bin/cmake -P CMakeFiles/GLU.dir/cmake_clean_target.cmake
+/usr/bin/cmake -E cmake_link_script CMakeFiles/GLU.dir/link.txt --verbose=1
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ar qc libGLU.a CMakeFiles/GLU.dir/GL/glu.c.obj
+/home/pedro/Dreamcast/sdk/kos/utils/build_wrappers/kos-ranlib libGLU.a
+gmake[3]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+[100%] Built target GLU
+gmake[2]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'
+/usr/bin/cmake -E cmake_progress_start /home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc/CMakeFiles 0
+gmake[1]: Leaving directory '/home/pedro/Dreamcast/projetos/chromium-bsu/dreamcast/build/gldc'

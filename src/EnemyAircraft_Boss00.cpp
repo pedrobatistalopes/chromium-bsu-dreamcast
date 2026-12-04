@@ -11,6 +11,9 @@
 #include <cstdlib>
 #include <cmath>
 
+// Keep SH-4 boss physics and libm calls consistently single precision.
+// The KOS toolchain uses -m4-single; all stored gameplay state is float.
+
 #include "Config.h"
 
 #include "define.h"
@@ -44,11 +47,11 @@ void EnemyAircraft_Boss00::init(float *p, float randFact)
 {
 	EnemyAircraft::init(p, randFact);
 
-	damage = baseDamage = -10000.0*game->gameSkill;
-	size[0] = 3.5;
-	size[1] = 2.275;
-	collisionMove = 0.05;
-	vel[1] = 0.02;
+	damage = baseDamage = -10000.0f*game->gameSkill;
+	size[0] = 3.5f;
+	size[1] = 2.275f;
+	collisionMove = 0.05f;
+	vel[1] = 0.02f;
 }
 
 //-- NOTE: Many of the firing rates are not adjusted by game->speedAdj
@@ -56,13 +59,13 @@ void EnemyAircraft_Boss00::init(float *p, float randFact)
 //----------------------------------------------------------
 void EnemyAircraft_Boss00::update()
 {
-	float	v[3] = { 0.0, -0.2, 0.0 };
+	float	v[3] = { 0.0f, -0.2f, 0.0f };
 //	float	*hpos = target->getPos();
 	float	*hpos = game->hero->getPos();
 	float	a = hpos[0]-pos[0];
 	float	b = hpos[1]-pos[1];
 	float	dist;
-	float	ammoSpeed = 0.35*game->speedAdj;
+	float	ammoSpeed = 0.35f*game->speedAdj;
 
 	//-- update age
 	age++;
@@ -70,17 +73,17 @@ void EnemyAircraft_Boss00::update()
 
 	pos[0] += secondaryMove[0]*game->speedAdj;
 	pos[1] += secondaryMove[1]*game->speedAdj;
-	float s = (1.0-game->speedAdj)+(game->speedAdj*0.7);
+	float s = (1.0f-game->speedAdj)+(game->speedAdj*0.7f);
 	secondaryMove[0] *= s;
 	secondaryMove[1] *= s;
 	move();
 
 	float	p[3] = { pos[0], pos[1], pos[2] };
 
-	if(fabs(a) < 1.6) //-- big center gun
+	if(fabsf(a) < 1.6f) //-- big center gun
 	{
-		v[1] = -0.6;
-		p[1] = pos[1]-1.7;
+		v[1] = -0.6f;
+		p[1] = pos[1]-1.7f;
 		game->enemyAmmo->addAmmo(3, p, v);
 	}
 	if(!(age%5)) //-- side cannons
@@ -89,17 +92,17 @@ void EnemyAircraft_Boss00::update()
 		shootSwap %= 15;
 		if(shootSwap < 6)
 		{
-			v[1] = -0.2;
-			p[1] = pos[1]-1.9;
-			p[0] = pos[0]+2.0+((shootSwap%3)*0.4);
+			v[1] = -0.2f;
+			p[1] = pos[1]-1.9f;
+			p[0] = pos[0]+2.0f+((shootSwap%3)*0.4f);
 			game->enemyAmmo->addAmmo(0, p, v);
-			p[0] = pos[0]-2.0-((shootSwap%3)*0.4);
+			p[0] = pos[0]-2.0f-((shootSwap%3)*0.4f);
 			game->enemyAmmo->addAmmo(0, p, v);
 		}
 	}
 	if(!((age-1)%7))
 	{
-		dist = fabs(a) + fabs(b);
+		dist = fabsf(a) + fabsf(b);
 		shootVec[0] = ammoSpeed*a/dist;
 		shootVec[1] = ammoSpeed*b/dist;
 	}
@@ -109,40 +112,40 @@ void EnemyAircraft_Boss00::update()
 		{
 			if(!((age/50)%2))
 			{
-				p[1] = pos[1]-0.45;
-				p[0] = pos[0]-1.1;
+				p[1] = pos[1]-0.45f;
+				p[0] = pos[0]-1.1f;
 				game->enemyAmmo->addAmmo(1, p, shootVec);
-				p[0] = pos[0]+1.1;
+				p[0] = pos[0]+1.1f;
 				game->enemyAmmo->addAmmo(1, p, shootVec);
 			}
 			preFire = (age%100)/100.0f;
 		}
 		else if(!(age%10))
 		{
-			p[1] = pos[1]-0.45;
+			p[1] = pos[1]-0.45f;
 			b = hpos[1]-p[1];
 
-			p[0] = pos[0]-1.1;
+			p[0] = pos[0]-1.1f;
 			a = hpos[0]-p[0];
-			dist = fabs(a) + fabs(b);
-			shootVec[0] = 2.0*ammoSpeed*a/dist;
-			shootVec[1] = 2.0*ammoSpeed*b/dist;
+			dist = fabsf(a) + fabsf(b);
+			shootVec[0] = 2.0f*ammoSpeed*a/dist;
+			shootVec[1] = 2.0f*ammoSpeed*b/dist;
 			game->enemyAmmo->addAmmo(2, p, shootVec);
-			p[0] = pos[0]+1.1;
+			p[0] = pos[0]+1.1f;
 			a = hpos[0]-p[0];
-			dist = fabs(a) + fabs(b);
-			shootVec[0] = 2.0*ammoSpeed*a/dist;
-			shootVec[1] = 2.0*ammoSpeed*b/dist;
+			dist = fabsf(a) + fabsf(b);
+			shootVec[0] = 2.0f*ammoSpeed*a/dist;
+			shootVec[1] = 2.0f*ammoSpeed*b/dist;
 			game->enemyAmmo->addAmmo(2, p, shootVec);
-			preFire -= 0.4;
-			if(preFire < 0.0)
-				preFire = 0.0;
+			preFire -= 0.4f;
+			if(preFire < 0.0f)
+				preFire = 0.0f;
 		}
 		else
-			preFire += 0.035;
+			preFire += 0.035f;
 	}
 	else
-		preFire = 0.0;
+		preFire = 0.0f;
 }
 
 //----------------------------------------------------------
@@ -157,14 +160,14 @@ void EnemyAircraft_Boss00::move()
 	float	diff[2] = { hpos[0]-pos[0], hpos[1]-pos[1] };
 	float	approachDist;
 
-	approachDist = 7.0*(2.0-game->gameSkill);
-	if(fabs(diff[1]) < (approachDist+0.0*sin(game->frame*0.05)) )
+	approachDist = 7.0f*(2.0f-game->gameSkill);
+	if(fabsf(diff[1]) < (approachDist+0.0f*sinf(game->frame*0.05f)) )
 	{
 		diff[1] = diff[1] * diff[1]/approachDist;
 	}
-	diff[0] += 5.0*sin(age*0.1);
-	lastMoveX = (0.98*lastMoveX)+(0.0005*game->gameSkill*diff[0]);
-	lastMoveY = (0.90*lastMoveY)+(0.001*game->gameSkill*diff[1]);
+	diff[0] += 5.0f*sinf(age*0.1f);
+	lastMoveX = (0.98f*lastMoveX)+(0.0005f*game->gameSkill*diff[0]);
+	lastMoveY = (0.90f*lastMoveY)+(0.001f*game->gameSkill*diff[1]);
 	pos[0] += game->speedAdj*(lastMoveX);
 	pos[1] += game->speedAdj*(lastMoveY+vel[1]);
 
